@@ -1,0 +1,210 @@
+---
+// The Roots edition of the signup gift, for South Asian readers. Linked from
+// the beehiiv welcome email alongside the general guide at /reset/guide/; kept out of search
+// (noindex, and filtered from the sitemap) so the main way in is subscribing.
+import Layout from '../../../layouts/Layout.astro';
+
+const src = (label, href) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+---
+
+<Layout
+  title="The Desi Heart & Sugar Reset | Self Health Living"
+  description="Seven steps to protect your blood sugar and heart, written for South Asians 40+."
+  noindex={true}
+>
+  <div class="py-14 px-6 md:px-12 max-w-3xl mx-auto w-full">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 print:hidden">
+      <span class="inline-flex items-center px-3 py-1 bg-green-accent/10 border border-green-accent/20 rounded-full text-xs font-bold text-green-accent uppercase tracking-wider">
+        Free guide for subscribers
+      </span>
+      <button id="print-guide" type="button" class="px-4 py-2 rounded-full text-xs font-bold text-green-accent border border-green-accent/30 hover:bg-green-accent/10 cursor-pointer">
+        Save as PDF
+      </button>
+    </div>
+
+    <h1 class="font-display font-black text-4xl sm:text-5xl text-slate-900 tracking-tight mb-4">
+      The Desi Heart &amp; Sugar Reset
+    </h1>
+    <p class="text-lg text-slate-500 leading-relaxed mb-10">
+      Seven steps to protect your blood sugar and your heart, written for South Asians 40+.
+    </p>
+
+    <article class="editorial-content prose max-w-none">
+      <p>
+        If you have South Asian roots, most of the health yardsticks you've been measured against were built around other populations, and they tend to underestimate you. Type 2 diabetes tends to arrive earlier and at a lower weight, and the American Heart Association has documented a higher burden of heart disease in South Asians living in the US (<Fragment set:html={src('Circulation, 2018', 'https://pubmed.ncbi.nlm.nih.gov/29794080/')} />).
+      </p>
+      <p>
+        The habits below aren't exotic, but the reason South Asians need to take them more seriously, and start earlier, is worth understanding first.
+      </p>
+
+      <h2>Why the usual rules don't fit us</h2>
+
+      <h3>The risk shows up earlier</h3>
+      <p>
+        In the INTERHEART study, the average age at a first heart attack was about 53 in South Asia compared with about 59 in other countries, and higher risk factors at younger ages explained most of that six-year gap (<Fragment set:html={src('JAMA, 2007', 'https://pubmed.ncbi.nlm.nih.gov/17227980/')} />). Diabetes follows the same pattern: it tends to arrive earlier, and at a lower weight. At the same BMI, South Asians tend to carry more fat around the liver and organs and less muscle, and that hidden fat is what drives insulin resistance.
+      </p>
+
+      <h3>It may start before birth</h3>
+      <p>
+        In the Pune Maternal Nutrition Study, newborns in India weighed less than babies in the UK but carried proportionally more body fat, especially around the middle, and less muscle. Researchers called it the "thin-fat" Indian baby (<Fragment set:html={src('Int J Obes, 2003', 'https://pubmed.ncbi.nlm.nih.gov/12586996/')} />).
+      </p>
+      <p>
+        One leading explanation is the "thrifty phenotype" idea: a baby developing when food is scarce adapts to store fat and save energy, which helps in a famine but backfires in a world of plentiful food and desk jobs (<Fragment set:html={src('Diabetologia, 1992', 'https://pubmed.ncbi.nlm.nih.gov/1644236/')} />). We know early nutrition can leave lasting marks: people conceived during the Dutch famine of 1944–45 still showed chemical differences on a growth-related gene about 60 years later, compared with their own siblings (<Fragment set:html={src('PNAS, 2008', 'https://pubmed.ncbi.nlm.nih.gov/18955703/')} />). Generations of food scarcity in South Asia may have shaped our metabolism in a similar way. That part is a strong theory, not a proven fact.
+      </p>
+
+      <h3>Some of it is in our genes</h3>
+      <p>
+        Some risk is simply inherited. Lp(a), a sticky cholesterol particle set mostly by your genes, runs higher on average in people of South Asian ancestry than in white Europeans, and diet and exercise barely move it. That's why step 1 includes testing it once.
+      </p>
+      <p>
+        None of this is a sentence. Genes and early life load the dice, but they don't decide the outcome on their own, and the habits below are the part you control.
+      </p>
+
+      <h3>Our food isn't the problem. How we eat it changed.</h3>
+      <p>
+        Dal, sabzi, roti, dahi and chana are built on good ingredients: legumes, vegetables, whole grains and fermented dairy. What changed is everything around them. Many of our parents and grandparents ate whole-grain roti and smaller portions of rice, walked or worked physically most of the day, and had sweets and fried snacks on special occasions rather than daily. Now the same dishes often come with refined flour and white rice, bigger portions, more oil, sugary chai and snacks, and very little movement.
+      </p>
+      <p>
+        That shift matters. In a review of studies across Asian and Western countries, people eating the most white rice had a 55% higher risk of type 2 diabetes than those eating the least in the Asian (Chinese and Japanese) groups, where intake was three to four servings a day (<Fragment set:html={src('BMJ, 2012', 'https://pubmed.ncbi.nlm.nih.gov/22422870/')} />). Those studies didn't include South Asians, but they show what happens when a refined staple becomes most of the plate.
+      </p>
+      <p>
+        So the answer isn't to give up our food. It's to eat it the way it used to work: whole grains, smaller portions of rice and roti, more dal and vegetables, and an active day around it. Here are seven steps to get there, in the order I'd tackle them.
+      </p>
+
+      <h2>1. Know your real numbers</h2>
+      <p>
+        A routine checkup often stops at fasting glucose and a basic cholesterol panel. Both can look fine while the problem builds underneath. Ask your doctor about these:
+      </p>
+      <ul>
+        <li><strong>A1c:</strong> your average blood sugar over about three months. Convert it with the <a href="/tools/a1c-to-average-glucose/">A1c calculator</a>.</li>
+        <li><strong>Fasting insulin</strong>, alongside fasting glucose. Together they give your <a href="/tools/homa-ir/">HOMA-IR</a>, which can flag insulin resistance years before glucose rises.</li>
+        <li><strong>ApoB:</strong> a count of the particles that actually drive heart disease. A meta-analysis found it predicted cardiovascular events better than LDL or non-HDL cholesterol (<Fragment set:html={src('Circ Cardiovasc Qual Outcomes, 2011', 'https://pubmed.ncbi.nlm.nih.gov/21487090/')} />).</li>
+        <li><strong>Lp(a), once in your life:</strong> an inherited particle that a standard panel misses. Your level is largely set by your genes, so one test is usually enough. Read <a href="/train/lpa-inherited-heart-risk-never-tested/">why it matters</a>.</li>
+        <li><strong>Your triglyceride/HDL ratio</strong>, from the panel you already get. High triglycerides with low HDL is the typical South Asian pattern. Work it out with the <a href="/tools/triglyceride-hdl-ratio/">ratio calculator</a>.</li>
+      </ul>
+
+      <h2>2. Use the South Asian yardsticks</h2>
+      <p>
+        The American Diabetes Association screens Asian Americans for diabetes from a BMI of 23, not 25, because at the same weight South Asians tend to carry more fat around the liver and organs. Screening only from 25 would miss roughly 36% of Asian Americans who already have type 2 diabetes (<Fragment set:html={src('Diabetes Care, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25665815/')} />).
+      </p>
+      <ul>
+        <li>If your BMI is 23 or above, ask about diabetes screening, even if you feel you're "not overweight".</li>
+        <li>Measure your waist at the belly button after breathing out. Aim for less than half your height. The <a href="/tools/waist-to-height-ratio/">waist-to-height calculator</a> does the math.</li>
+      </ul>
+
+      <h2>3. Put protein first at every meal</h2>
+      <p>
+        Muscle is where most of the sugar from a meal ends up, and after 40 it takes more protein to hold on to it. In one study of older adults, those who ate the most protein lost about 40% less lean mass over three years than those who ate the least (<Fragment set:html={src('Am J Clin Nutr, 2008', 'https://pubmed.ncbi.nlm.nih.gov/18175749/')} />).
+      </p>
+      <ul>
+        <li>Aim for about 30 grams of protein at each meal, roughly a palm-and-a-half of a protein food.</li>
+        <li><strong>Vegetarian?</strong> Build every meal around at least one of these: dahi, and even better hung curd or Greek yogurt, which carries much more protein than regular dahi; paneer or cottage cheese; tofu; dal, chana or rajma; moong sprouts; or soy chunks.</li>
+        <li>Stack them. Dal with a bowl of dahi, or chana with paneer, gets you much closer to 30 grams than either alone.</li>
+        <li>Not vegetarian? Eggs, chicken and fish are the easiest protein you can add.</li>
+        <li>Breakfast is where most people fall short. Swap plain toast or poha for a besan chilla, paneer or tofu bhurji, or Greek yogurt with nuts.</li>
+      </ul>
+
+      <h2>4. Rebuild the thali, and eat it in order</h2>
+      <p>
+        You don't have to give up roti or rice. Change the proportions, and change the order you eat things in. In a small crossover trial, the same meal eaten with the carbs last produced lower glucose and insulin than eating the carbs first (<Fragment set:html={src('Diabetes Care, 2015', 'https://pubmed.ncbi.nlm.nih.gov/26106234/')} />). Fiber and protein slow how fast your stomach empties, so the sugar from the roti or rice that follows arrives more gradually.
+      </p>
+      <p><strong>The order that works:</strong></p>
+      <ol>
+        <li><strong>Fiber first:</strong> start with kachumber salad, a vegetable sabzi or a bowl of greens.</li>
+        <li><strong>Protein next:</strong> dal, dahi, paneer, tofu, chicken or fish.</li>
+        <li><strong>Roti or rice last,</strong> and stop when you're satisfied, not full.</li>
+      </ol>
+      <ul>
+        <li>Fill half the plate with vegetables, a quarter with protein, and a quarter with roti or rice.</li>
+        <li>Push fiber up: more dal, chana and vegetables, and brown rice, millets or whole-wheat roti in place of white. A large review of 185 studies linked higher fiber intake to lower rates of heart disease, type 2 diabetes and early death (<Fragment set:html={src('Lancet, 2019', 'https://pubmed.ncbi.nlm.nih.gov/30638909/')} />).</li>
+      </ul>
+
+      <h3>Healthy twists on the classics</h3>
+      <p>
+        Small changes to dishes you already make add protein and fiber without making them taste like diet food:
+      </p>
+      <ul>
+        <li><strong>Protein roti:</strong> blend silken tofu, or crumble paneer, and knead it into your atta in place of some of the water. Mixing a little besan into the atta works too.</li>
+        <li><strong>Loaded chilla:</strong> fold crumbled paneer or cottage cheese and chopped vegetables into your <a href="/fuel/besan-pancake-indian-style-chickpea-pancake/">besan chilla</a> batter.</li>
+        <li><strong>Thicker raita:</strong> make it with hung curd or Greek yogurt instead of thin dahi.</li>
+        <li><strong>Half-and-half rice:</strong> mix cooked rice with cauliflower rice or extra dal, so the same-size plate carries less starch.</li>
+        <li><strong>Curries built for protein:</strong> try the <a href="/fuel/palak-paneer-rebuilt-for-protein/">palak paneer rebuilt for protein</a>, <a href="/fuel/rajma-masala-punjabi-kidney-bean-curry/">rajma masala</a> or the <a href="/fuel/chickpea-curry/">high-protein chickpea curry</a>.</li>
+      </ul>
+      <p>
+        More of these arrive in the Kitchen Corner of SelfHealth Weekly.
+      </p>
+
+      <h2>5. Walk for 10 minutes after meals</h2>
+      <p>
+        Muscles that are moving pull sugar out of the blood through a pathway that doesn't depend on insulin, so a short walk after eating flattens the spike. The bigger picture is just as encouraging: in the Diabetes Prevention Program, modest weight loss plus 150 minutes of activity a week cut progression to type 2 diabetes by 58% (<Fragment set:html={src('NEJM, 2002', 'https://pubmed.ncbi.nlm.nih.gov/11832527/')} />).
+      </p>
+      <ul>
+        <li>Start with a 10-minute walk after dinner, usually the biggest and latest meal of the day.</li>
+        <li>Add one after lunch when you can. Pacing during a phone call counts.</li>
+        <li>Build toward 150 minutes of walking or other activity across the week.</li>
+      </ul>
+
+      <h2>6. Lift something heavy twice a week</h2>
+      <p>
+        This is the step many of us skip, and it matters even more for South Asians. At the same weight, we tend to carry less muscle and more fat around the organs, and muscle is where most of the sugar from a meal is meant to go. Less muscle means fewer places to put it. We also lose muscle every decade from our 30s unless we use it.
+      </p>
+      <p>
+        Strength tracks with how long people live, too: across 17 countries, grip strength predicted death and cardiovascular events better than systolic blood pressure (<Fragment set:html={src('Lancet, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25982160/')} />).
+      </p>
+      <p>
+        <strong>What about yoga and walking?</strong> Keep them. Yoga is great for flexibility, balance and stress, and walking helps blood sugar (step 5). But neither challenges your muscles enough to build much new muscle. Strength training is the piece they don't cover.
+      </p>
+
+      <h3>A 20-minute home routine</h3>
+      <p>
+        No gym needed. Warm up with three to five rounds of surya namaskar, then do two or three rounds of:
+      </p>
+      <ul>
+        <li><strong>Baithak (Indian squats), 10–15 reps:</strong> easier, sit down to a chair and stand back up; harder, hold a backpack or water jugs.</li>
+        <li><strong>Dand or push-ups, 6–12 reps:</strong> easier, push-ups against a wall or kitchen counter; harder, from the floor.</li>
+        <li><strong>Rows, 10–15 reps:</strong> pull a resistance band, or a backpack with books, toward your ribs.</li>
+        <li><strong>Glute bridges, 10–15 reps:</strong> lie on your back, knees bent, and lift your hips.</li>
+        <li><strong>Carry, 30–60 seconds:</strong> walk with a heavy grocery bag or water jug in each hand, standing tall.</li>
+      </ul>
+      <ul>
+        <li>Do it twice a week, on days that aren't back to back.</li>
+        <li>End each set with a couple of reps still in the tank. When it gets easy, add reps or weight. That gradual increase is what builds muscle.</li>
+        <li>Once you're comfortable, dumbbells or a gym make it easier to keep progressing. <a href="/train/strength-training-after-40/">More on starting after 40</a>.</li>
+        <li>If you have a heart condition, joint problems or high blood pressure, check with your doctor before starting.</li>
+      </ul>
+
+      <h2>7. Protect your sleep, then re-test in 3 months</h2>
+      <p>
+        Short sleep makes blood sugar harder to control the next day, and over the long run both very short and very long sleep are linked to earlier death. A meta-analysis of more than a million people found higher mortality in those sleeping under six hours or over nine (<Fragment set:html={src('Sleep, 2010', 'https://pubmed.ncbi.nlm.nih.gov/20469800/')} />).
+      </p>
+      <ul>
+        <li>Aim for seven to eight hours, with a regular wake-up time, even on weekends.</li>
+        <li>Finish dinner at least two to three hours before bed when you can.</li>
+        <li>If your job has you on calls with US or European teams late at night, your sleep is under extra pressure. A review of studies covering more than 226,000 people linked shift work to higher diabetes risk, especially in men and on rotating shifts (<Fragment set:html={src('Occup Environ Med, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25030030/')} />). Late-night calls aren't the same as shift work, but they push your body clock in the same direction. Protect a fixed sleep window, keep late calls to set days if you can, and avoid a heavy meal after the call.</li>
+        <li>After about three months of these habits, ask to repeat your A1c, lipids and fasting insulin. A1c reflects roughly three months, so that's when change shows up.</li>
+      </ul>
+
+      <h2>Keep track of it</h2>
+      <p>
+        Write your numbers down today, so you have something to compare against in three months. The easiest way is <a href="/login/">My Health</a>, free on this website: upload your lab report PDF or type the results in, and it charts each marker over time, lets you set a goal, and keeps the readings from the calculators above. It works on any phone or computer.
+      </p>
+      <p>
+        On iPhone, the <a href="https://apps.apple.com/app/id6760236670" target="_blank" rel="noopener">SelfHealth Living app</a> uses the same account and adds your Apple Health data, such as sleep and VO2 max.
+      </p>
+      <p>
+        Every week, SelfHealth Weekly covers one of these topics in more depth. If you have a question, just reply to any issue. I read every one.
+      </p>
+      <p>— Samir</p>
+    </article>
+
+    <p class="text-xs text-slate-400 leading-relaxed border-t border-black/6 pt-6 mt-12">
+      <strong class="text-slate-500">Education only, not medical advice.</strong> This guide is for general information and isn't a substitute for advice from your doctor. Talk to your doctor before changing your diet, exercise or medication, especially if you have diabetes, heart disease or kidney disease, or take medication that lowers blood sugar.
+    </p>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.getElementById('print-guide')?.addEventListener('click', () => window.print());
+  });
+</script>

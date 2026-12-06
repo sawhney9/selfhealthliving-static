@@ -1,0 +1,32 @@
+---
+// "Common questions" block for a calculator page, from toolFaqs.js.
+import { faqsFor } from '../lib/toolFaqs.js';
+
+const { tool } = Astro.props;
+const faqs = faqsFor(tool);
+---
+
+{faqs.length > 0 && (
+  <section class="glass-card p-6 md:p-8 mb-8" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="font-display font-bold text-lg text-slate-900 mb-4">Common questions</h2>
+    <div class="divide-y divide-black/6">
+      {faqs.map(({ q, a, link }) => (
+        <details class="group py-3">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 text-sm">
+            <h3 class="m-0 text-sm font-semibold">{q}</h3>
+            <span class="text-green-accent transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            {a}
+            {link && (
+              <>
+                {' '}
+                <a href={link.href} class="text-green-accent font-semibold hover:underline">{link.text} &rarr;</a>
+              </>
+            )}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

@@ -3,12 +3,16 @@ import Layout from '../../layouts/Layout.astro';
 import AccountPanel from '../../components/AccountPanel.astro';
 import SaveReading from '../../components/SaveReading.astro';
 import ImproveTips from '../../components/ImproveTips.astro';
+import ToolFaq from '../../components/ToolFaq.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { faqJsonLd } from '../../lib/toolFaqs.js';
 ---
 
 <Layout
   title="HOMA-IR Calculator (Insulin Resistance) | Self Health Living"
   description="Calculate HOMA-IR from fasting glucose and fasting insulin to spot insulin resistance early, and track it over time."
   currentPillar="tools"
+  jsonLd={faqJsonLd('homa-ir')}
 >
   <div class="py-14 px-6 md:px-12 max-w-3xl mx-auto w-full relative">
     <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-green-accent mb-4">
@@ -65,6 +69,10 @@ import ImproveTips from '../../components/ImproveTips.astro';
       <p class="mb-3">HOMA-IR = fasting glucose (mg/dL) × fasting insulin (µIU/mL) ÷ 405. With glucose in mmol/L, the divisor is 22.5.</p>
       <p>Cutoffs vary by population and lab, so treat the bands below as a guide. Your own trend matters more than any single reading: under 1.0 suggests good insulin sensitivity, 1.0–1.9 is typical, 2.0–2.9 suggests early insulin resistance, and 3.0 or above suggests significant insulin resistance.</p>
     </div>
+
+    <ToolFaq tool="homa-ir" />
+
+    <NewsletterSignup />
 
     <p class="text-xs text-slate-400 leading-relaxed border-t border-black/6 pt-6">
       <strong class="text-slate-500">Not medical advice.</strong> This calculator is for informational purposes only and isn't a substitute for professional medical advice, diagnosis, or treatment. HOMA-IR isn't a diagnostic test on its own. Always talk to your doctor about your lab results and personal risk factors.

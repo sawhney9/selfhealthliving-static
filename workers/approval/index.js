@@ -223,6 +223,14 @@ function recipeMeta(r) {
   return out
 }
 
+// Roots posts carry their series and region so the site can tailor offers.
+function seriesLines(post) {
+  let out = ''
+  if (post.series) out += `series: ${JSON.stringify(post.series)}\n`
+  if (post.region) out += `region: ${JSON.stringify(post.region)}\n`
+  return out
+}
+
 function buildMarkdown(pillar, post, imagePath) {
   const date = new Date().toISOString().split('T')[0]
   // The writer's one-sentence excerpt becomes the meta description; JSON quoting
@@ -265,7 +273,7 @@ date: "${date}"
 featured_image: "${imagePath}"
 pillar: "${pillar}"
 slug: "${post.slug}"
-${descLine}---
+${seriesLines(post)}${descLine}---
 
 ${post.content}
 `

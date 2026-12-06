@@ -1,0 +1,194 @@
+---
+// The general signup gift. Linked from the beehiiv welcome email; kept out of
+// search (noindex, and filtered from the sitemap) so the main way in is
+// subscribing. The Roots edition for South Asians lives at /reset/desi/guide/.
+import Layout from '../../layouts/Layout.astro';
+
+const src = (label, href) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+---
+
+<Layout
+  title="The Heart & Sugar Reset | Self Health Living"
+  description="Seven steps to protect your blood sugar and heart after 40."
+  noindex={true}
+>
+  <div class="py-14 px-6 md:px-12 max-w-3xl mx-auto w-full">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 print:hidden">
+      <span class="inline-flex items-center px-3 py-1 bg-green-accent/10 border border-green-accent/20 rounded-full text-xs font-bold text-green-accent uppercase tracking-wider">
+        Free guide for subscribers
+      </span>
+      <button id="print-guide" type="button" class="px-4 py-2 rounded-full text-xs font-bold text-green-accent border border-green-accent/30 hover:bg-green-accent/10 cursor-pointer">
+        Save as PDF
+      </button>
+    </div>
+
+    <h1 class="font-display font-black text-4xl sm:text-5xl text-slate-900 tracking-tight mb-4">
+      The Heart &amp; Sugar Reset
+    </h1>
+    <p class="text-lg text-slate-500 leading-relaxed mb-8">
+      Seven steps to protect your blood sugar and your heart after 40.
+    </p>
+
+    <aside class="rounded-2xl border border-green-accent/20 bg-green-accent/5 p-5 mb-10 print:hidden">
+      <span class="block text-xs font-semibold uppercase tracking-wider text-green-accent mb-1">Roots edition</span>
+      <p class="text-sm text-slate-700 leading-relaxed m-0">
+        <strong>Have South Asian roots?</strong> Read this guide, then the <a href="/reset/desi/guide/" class="text-green-accent font-semibold hover:underline">Desi Heart &amp; Sugar Reset</a>. It covers what you rarely hear from a regular checkup: why diabetes screening starts at a lower weight for you, the "thin-fat" baby research, and how to eat the thali so it works for you.
+      </p>
+    </aside>
+
+    <article class="editorial-content prose max-w-none">
+      <p>
+        Most of us find out about blood sugar or heart trouble late, after years of quiet changes that a routine checkup didn't flag. The good news is that the habits that move these risks are ordinary, and most of them cost nothing. First, it helps to know what changes after 40.
+      </p>
+
+      <h2>What changes after 40</h2>
+
+      <h3>You lose muscle unless you use it</h3>
+      <p>
+        From our 30s onward, we lose a little muscle every decade, and the loss speeds up with age. That matters for more than strength. Muscle is where most of the sugar from a meal is meant to go, so less muscle means fewer places to put it, and blood sugar starts creeping up.
+      </p>
+
+      <h3>Problems build behind "normal" numbers</h3>
+      <p>
+        Fasting glucose can look normal for years while your body works harder and harder to keep it there. Your response to food is also more individual than most advice assumes: in a study that tracked the blood sugar of 800 people for a week, the same foods produced very different spikes from one person to the next (<Fragment set:html={src('Cell, 2015', 'https://pubmed.ncbi.nlm.nih.gov/26590418/')} />). The standard checkup was built to catch disease, not the slow drift before it.
+      </p>
+
+      <h3>The habits work, even late</h3>
+      <p>
+        In the Diabetes Prevention Program, adults with raised blood sugar who lost a modest amount of weight and got 150 minutes of activity a week cut their progression to type 2 diabetes by 58% (<Fragment set:html={src('NEJM, 2002', 'https://pubmed.ncbi.nlm.nih.gov/11832527/')} />). Here are seven steps, in the order I'd tackle them.
+      </p>
+
+      <h2>1. Know your real numbers</h2>
+      <p>
+        A routine checkup often stops at fasting glucose and a basic cholesterol panel. Both can look fine while the problem builds underneath. Ask your doctor about these:
+      </p>
+      <ul>
+        <li><strong>A1c:</strong> your average blood sugar over about three months. Convert it with the <a href="/tools/a1c-to-average-glucose/">A1c calculator</a>.</li>
+        <li><strong>Fasting insulin</strong>, alongside fasting glucose. Together they give your <a href="/tools/homa-ir/">HOMA-IR</a>, which can flag insulin resistance years before glucose rises.</li>
+        <li><strong>ApoB:</strong> a count of the particles that actually drive heart disease. A meta-analysis found it predicted cardiovascular events better than LDL or non-HDL cholesterol (<Fragment set:html={src('Circ Cardiovasc Qual Outcomes, 2011', 'https://pubmed.ncbi.nlm.nih.gov/21487090/')} />).</li>
+        <li><strong>Lp(a), once in your life:</strong> an inherited particle that a standard panel misses. Your level is largely set by your genes, so one test is usually enough. Read <a href="/train/lpa-inherited-heart-risk-never-tested/">why it matters</a>.</li>
+        <li><strong>Your triglyceride/HDL ratio</strong>, from the panel you already get. It's one of the simplest signs of insulin resistance. Work it out with the <a href="/tools/triglyceride-hdl-ratio/">ratio calculator</a>.</li>
+      </ul>
+
+      <h2>2. Measure what the scale misses</h2>
+      <p>
+        Your weight can't tell you where fat sits, and fat packed around the liver and organs is what drives blood sugar and heart risk. Your waist can.
+      </p>
+      <ul>
+        <li>Measure your waist at the belly button after breathing out. Aim for less than half your height. The <a href="/tools/waist-to-height-ratio/">waist-to-height calculator</a> does the math.</li>
+        <li>Track your waist every month or two, not just your weight. It often moves when the scale doesn't, especially once you start strength training.</li>
+        <li>If you have Asian roots, BMI cutoffs are lower: the American Diabetes Association screens Asian Americans for diabetes from a BMI of 23, not 25, because screening only from 25 would miss roughly 36% of Asian Americans who already have type 2 diabetes (<Fragment set:html={src('Diabetes Care, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25665815/')} />).</li>
+      </ul>
+
+      <h2>3. Put protein first at every meal</h2>
+      <p>
+        After 40 it takes more protein to hold on to muscle. In one study of older adults, those who ate the most protein lost about 40% less lean mass over three years than those who ate the least (<Fragment set:html={src('Am J Clin Nutr, 2008', 'https://pubmed.ncbi.nlm.nih.gov/18175749/')} />).
+      </p>
+      <ul>
+        <li>Aim for about 30 grams of protein at each meal, roughly a palm-and-a-half of a protein food.</li>
+        <li>Easy options: eggs, Greek yogurt, cottage cheese, chicken, fish, beans and lentils, tofu and edamame.</li>
+        <li><strong>Vegetarian?</strong> Stack two sources. Beans with Greek yogurt, or tofu with edamame, gets you much closer to 30 grams than either alone.</li>
+        <li>Breakfast is where most people fall short. Swap toast or cereal for eggs, a Greek yogurt bowl or cottage cheese with fruit.</li>
+      </ul>
+
+      <h2>4. Build your plate, and eat it in order</h2>
+      <p>
+        You don't have to give up bread, pasta, rice or potatoes. Change the proportions, and change the order you eat things in. In a small crossover trial, the same meal eaten with the carbs last produced lower glucose and insulin than eating the carbs first (<Fragment set:html={src('Diabetes Care, 2015', 'https://pubmed.ncbi.nlm.nih.gov/26106234/')} />). Fiber and protein slow how fast your stomach empties, so the sugar from the starch that follows arrives more gradually.
+      </p>
+      <p><strong>The order that works:</strong></p>
+      <ol>
+        <li><strong>Fiber first:</strong> start with a salad, cooked vegetables or a vegetable soup.</li>
+        <li><strong>Protein next:</strong> meat, fish, eggs, beans or tofu.</li>
+        <li><strong>Starch last,</strong> and stop when you're satisfied, not full.</li>
+      </ol>
+      <ul>
+        <li>Fill half the plate with vegetables, a quarter with protein, and a quarter with starch.</li>
+        <li>Push fiber up: more beans, lentils and vegetables, and whole grains in place of white bread and white rice. A large review of 185 studies linked higher fiber intake to lower rates of heart disease, type 2 diabetes and early death (<Fragment set:html={src('Lancet, 2019', 'https://pubmed.ncbi.nlm.nih.gov/30638909/')} />).</li>
+      </ul>
+
+      <h3>Healthy twists on everyday food</h3>
+      <ul>
+        <li><strong>Fluffier eggs:</strong> stir a spoonful of cottage cheese into scrambled eggs.</li>
+        <li><strong>Swap sour cream for Greek yogurt</strong> on tacos, potatoes and in dips.</li>
+        <li><strong>Beans in the sauce:</strong> add white beans or lentils to pasta sauce, chili or soup.</li>
+        <li><strong>Half-and-half rice:</strong> mix cooked rice with cauliflower rice or beans, so the same-size plate carries less starch.</li>
+        <li><strong>Protein-first dinners:</strong> try the <a href="/fuel/greek-shrimp-saganaki-one-skillet/">Greek shrimp saganaki</a>, <a href="/fuel/gochujang-glazed-salmon/">gochujang-glazed salmon</a> or the <a href="/fuel/vegetarian-mapo-tofu-high-protein/">high-protein vegetarian mapo tofu</a>.</li>
+      </ul>
+      <p>
+        More of these arrive in the Kitchen Corner of SelfHealth Weekly.
+      </p>
+
+      <h2>5. Walk for 10 minutes after meals</h2>
+      <p>
+        Muscles that are moving pull sugar out of the blood through a pathway that doesn't depend on insulin, so a short walk after eating flattens the spike.
+      </p>
+      <ul>
+        <li>Start with a 10-minute walk after dinner, usually the biggest and latest meal of the day.</li>
+        <li>Add one after lunch when you can. Pacing during a phone call counts.</li>
+        <li>Build toward 150 minutes of walking or other activity across the week, the amount used in the Diabetes Prevention Program.</li>
+      </ul>
+
+      <h2>6. Lift something heavy twice a week</h2>
+      <p>
+        This is the step most people skip. Strength training is the most direct way to keep and rebuild the muscle that soaks up blood sugar, and strength tracks with how long people live: across 17 countries, grip strength predicted death and cardiovascular events better than systolic blood pressure (<Fragment set:html={src('Lancet, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25982160/')} />).
+      </p>
+      <p>
+        <strong>What about yoga, Pilates and walking?</strong> Keep them. They're great for flexibility, balance, stress and blood sugar. But they don't challenge your muscles enough to build much new muscle. Strength training is the piece they don't cover.
+      </p>
+
+      <h3>A 20-minute home routine</h3>
+      <p>
+        No gym needed. Warm up with three to five minutes of marching in place or brisk walking, then do two or three rounds of:
+      </p>
+      <ul>
+        <li><strong>Squats, 10–15 reps:</strong> easier, sit down to a chair and stand back up; harder, hold a backpack or water jugs.</li>
+        <li><strong>Push-ups, 6–12 reps:</strong> easier, against a wall or kitchen counter; harder, from the floor.</li>
+        <li><strong>Rows, 10–15 reps:</strong> pull a resistance band, or a backpack with books, toward your ribs.</li>
+        <li><strong>Glute bridges, 10–15 reps:</strong> lie on your back, knees bent, and lift your hips.</li>
+        <li><strong>Carry, 30–60 seconds:</strong> walk with a heavy grocery bag or water jug in each hand, standing tall.</li>
+      </ul>
+      <ul>
+        <li>Do it twice a week, on days that aren't back to back.</li>
+        <li>End each set with a couple of reps still in the tank. When it gets easy, add reps or weight. That gradual increase is what builds muscle.</li>
+        <li>Once you're comfortable, dumbbells or a gym make it easier to keep progressing. <a href="/train/strength-training-after-40/">More on starting after 40</a>.</li>
+        <li>If you have a heart condition, joint problems or high blood pressure, check with your doctor before starting.</li>
+      </ul>
+
+      <h2>7. Protect your sleep, then re-test in 3 months</h2>
+      <p>
+        Short sleep makes blood sugar harder to control the next day, and over the long run both very short and very long sleep are linked to earlier death. A meta-analysis of more than a million people found higher mortality in those sleeping under six hours or over nine (<Fragment set:html={src('Sleep, 2010', 'https://pubmed.ncbi.nlm.nih.gov/20469800/')} />).
+      </p>
+      <ul>
+        <li>Aim for seven to eight hours, with a regular wake-up time, even on weekends.</li>
+        <li>Finish dinner at least two to three hours before bed when you can.</li>
+        <li>If you work nights, rotating shifts or regular late hours, your sleep is under extra pressure. A review of studies covering more than 226,000 people linked shift work to higher diabetes risk, especially in men and on rotating shifts (<Fragment set:html={src('Occup Environ Med, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25030030/')} />). Protect a fixed sleep window where you can, and avoid a heavy meal late at night.</li>
+        <li>After about three months of these habits, ask to repeat your A1c, lipids and fasting insulin. A1c reflects roughly three months, so that's when change shows up.</li>
+      </ul>
+
+      <h2>Keep track of it</h2>
+      <p>
+        Write your numbers down today, so you have something to compare against in three months. The easiest way is <a href="/login/">My Health</a>, free on this website: upload your lab report PDF or type the results in, and it charts each marker over time, lets you set a goal, and keeps the readings from the calculators above. It works on any phone or computer.
+      </p>
+      <p>
+        On iPhone, the <a href="https://apps.apple.com/app/id6760236670" target="_blank" rel="noopener">SelfHealth Living app</a> uses the same account and adds your Apple Health data, such as sleep and VO2 max.
+      </p>
+      <p>
+        <strong>Have South Asian roots?</strong> The <a href="/reset/desi/guide/">Desi Heart &amp; Sugar Reset</a> goes further on the risks that start earlier for you, and how to make traditional food work for you.
+      </p>
+      <p>
+        Every week, SelfHealth Weekly covers one of these topics in more depth. If you have a question, just reply to any issue. I read every one.
+      </p>
+      <p>— Samir</p>
+    </article>
+
+    <p class="text-xs text-slate-400 leading-relaxed border-t border-black/6 pt-6 mt-12">
+      <strong class="text-slate-500">Education only, not medical advice.</strong> This guide is for general information and isn't a substitute for advice from your doctor. Talk to your doctor before changing your diet, exercise or medication, especially if you have diabetes, heart disease or kidney disease, or take medication that lowers blood sugar.
+    </p>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.getElementById('print-guide')?.addEventListener('click', () => window.print());
+  });
+</script>

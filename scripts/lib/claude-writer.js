@@ -300,6 +300,10 @@ Already published, so choose an angle from the list above that these titles do n
     TRAIN_SCHEMA
   )
   post.content = `${post.content.trimEnd()}\n\n${ROOTS_DISCLAIMER}\n`
+  // Tags the post so the site can show region-specific offers. With more than
+  // one group, the writer will need to report which group it chose.
+  post.series = 'roots'
+  if (ROOTS_FACTS.groups.length === 1) post.region = ROOTS_FACTS.groups[0].region
   return post
 }
 
