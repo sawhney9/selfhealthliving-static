@@ -193,7 +193,7 @@ const tool = isPost ? relatedTool(frontmatter) : null;
       </div>
     )}
 
-    {isPost && <NewsletterSignup region={regionOf(frontmatter)} />}
+    {isPost && <NewsletterSignup region={regionOf(frontmatter)} source={pillar} />}
 
     {tool && (
       <a href={tool.path} class="mt-12 flex items-center justify-between gap-4 rounded-2xl border border-green-accent/20 bg-green-accent/5 p-5 no-underline hover:border-green-accent/40 transition-colors">

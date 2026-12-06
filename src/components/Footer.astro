@@ -105,26 +105,41 @@
         SelfHealth Weekly: the newest research in plain English, one thing to try, and one healthy recipe, every week.
       </p>
       
-      <form data-newsletter class="flex gap-2 w-full mt-1">
+      <form data-newsletter data-source="footer" class="flex flex-col gap-2 w-full mt-1">
         <input
-          type="email"
-          required
-          placeholder="Email address"
-          class="flex-grow px-4 py-2.5 rounded-full bg-[#101214] border border-white/10 focus:border-green-accent focus:outline-none text-white text-xs placeholder-gray-500 transition-colors duration-200"
+          type="text"
+          name="first_name"
+          autocomplete="given-name"
+          placeholder="First name"
+          aria-label="First name"
+          class="px-4 py-2.5 rounded-full bg-[#101214] border border-white/10 focus:border-green-accent focus:outline-none text-white text-xs placeholder-gray-500 transition-colors duration-200"
         />
-        <button
-          type="submit"
-          class="px-4 py-2.5 bg-green-accent hover:bg-green-accent-hover text-[#070809] font-bold rounded-full text-xs shadow-md transition-all duration-300 cursor-pointer whitespace-nowrap"
-        >
-          Subscribe
-        </button>
+        <div class="flex gap-2 w-full">
+          <input
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="Email address"
+            aria-label="Email address"
+            class="flex-grow px-4 py-2.5 rounded-full bg-[#101214] border border-white/10 focus:border-green-accent focus:outline-none text-white text-xs placeholder-gray-500 transition-colors duration-200"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2.5 bg-green-accent hover:bg-green-accent-hover text-[#070809] font-bold rounded-full text-xs shadow-md transition-all duration-300 cursor-pointer whitespace-nowrap disabled:opacity-60"
+          >
+            Subscribe
+          </button>
+        </div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
       </form>
       <p data-newsletter-success class="text-[11px] text-green-accent flex items-center gap-1 hidden">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        Almost done. Confirm in the beehiiv tab that just opened.
+        You're in! Check your inbox for your free guide.
       </p>
+      <p data-newsletter-error class="hidden text-[11px] text-red-400"></p>
     </div>
 
   </div>

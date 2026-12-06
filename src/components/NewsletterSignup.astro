@@ -1,11 +1,10 @@
 ---
-// SelfHealth Weekly signup card. The submit handler in newsletter.client.js
-// opens beehiiv's hosted form with the email filled in, since the CSP blocks
-// third-party frames and form posts.
+// SelfHealth Weekly signup card. newsletter.client.js submits it to
+// /api/subscribe, which adds the reader in beehiiv.
 import { SIGNUP_OFFERS } from '../lib/region.js';
 
 // `region` picks a region-specific offer; `heading`/`blurb` override it.
-const { region = null } = Astro.props;
+const { region = null, source = 'card' } = Astro.props;
 const offer = SIGNUP_OFFERS[region] || SIGNUP_OFFERS.default;
 const { label = offer.label, heading = offer.heading, blurb = offer.blurb } = Astro.props;
 ---
@@ -14,24 +13,36 @@ const { label = offer.label, heading = offer.heading, blurb = offer.blurb } = As
   <span class="block text-xs font-semibold uppercase tracking-wider text-green-accent mb-1">{label}</span>
   <h2 class="font-display font-bold text-xl text-slate-900 m-0 mb-2">{heading}</h2>
   <p class="text-sm text-slate-600 leading-relaxed mb-4">{blurb}</p>
-  <form data-newsletter class="flex flex-col sm:flex-row gap-2 w-full">
+  <form data-newsletter data-source={source} class="flex flex-col sm:flex-row gap-2 w-full">
+    <input
+      type="text"
+      name="first_name"
+      autocomplete="given-name"
+      placeholder="First name"
+      aria-label="First name"
+      class="sm:w-40 px-4 py-2.5 rounded-full bg-white border border-black/10 focus:border-green-accent focus:outline-none text-slate-900 text-sm"
+    />
     <input
       type="email"
+      name="email"
       required
+      autocomplete="email"
       placeholder="Email address"
       aria-label="Email address"
       class="flex-grow px-4 py-2.5 rounded-full bg-white border border-black/10 focus:border-green-accent focus:outline-none text-slate-900 text-sm"
     />
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
     <button
       type="submit"
-      class="px-5 py-2.5 bg-green-accent hover:bg-green-accent-hover text-white font-bold rounded-full text-sm transition-all duration-300 cursor-pointer whitespace-nowrap"
+      class="px-5 py-2.5 bg-green-accent hover:bg-green-accent-hover text-white font-bold rounded-full text-sm transition-all duration-300 cursor-pointer whitespace-nowrap disabled:opacity-60"
     >
       Subscribe
     </button>
   </form>
-  <p data-newsletter-success class="hidden mt-3 text-sm text-green-accent font-semibold">
-    Almost done. Confirm in the beehiiv tab that just opened.
+  <p data-newsletter-success class="hidden mt-1 text-sm text-green-accent font-semibold">
+    You're in! Check your inbox for your free guide. If it isn't there in a few minutes, look in Promotions or spam.
   </p>
+  <p data-newsletter-error class="hidden mt-3 text-sm text-red-600"></p>
 </section>
 
 <script>
