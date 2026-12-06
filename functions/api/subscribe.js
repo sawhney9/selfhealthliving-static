@@ -23,7 +23,8 @@ export async function onRequestPost({ request, env }) {
   if (!EMAIL_RE.test(email) || email.length > 254) {
     return json({ ok: false, error: 'Please enter a valid email address.' }, 400);
   }
-  if (!env.BEEHIIV_API_KEY) {
+  const apiKey = String(env.BEEHIIV_API_KEY || '').trim();
+  if (!apiKey) {
     return json({ ok: false, error: 'Signup is unavailable right now. Please try again later.' }, 503);
   }
 
@@ -38,7 +39,7 @@ export async function onRequestPost({ request, env }) {
 
   const res = await fetch(`https://api.beehiiv.com/v2/publications/${PUBLICATION_ID}/subscriptions`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.BEEHIIV_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
 
