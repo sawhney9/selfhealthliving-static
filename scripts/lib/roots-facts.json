@@ -19,19 +19,19 @@
         {
           "level": "guideline",
           "fact": "The 2018 AHA/ACC cholesterol guideline lists South Asian ancestry as a risk-enhancing factor when deciding on cholesterol treatment.",
-          "pmid": "30586774",
+          "pmid": "30586774", "cite": "Circulation, 2019",
           "source": "https://acc.org/latest-in-cardiology/ten-points-to-remember/2018/11/09/14/28/2018-guideline-on-management-of-blood-cholesterol"
         },
         {
           "level": "guideline",
           "fact": "The same guideline also lists apoB of 130 mg/dL or more and lipoprotein(a) of 50 mg/dL (125 nmol/L) or more as risk-enhancing factors when measured.",
-          "pmid": "30586774",
+          "pmid": "30586774", "cite": "Circulation, 2019",
           "source": "https://acc.org/latest-in-cardiology/ten-points-to-remember/2018/11/09/14/28/2018-guideline-on-management-of-blood-cholesterol"
         },
         {
           "level": "guideline",
           "fact": "An American Heart Association scientific statement reviewed the higher burden of atherosclerotic heart disease in South Asians living in the United States.",
-          "pmid": "29794080",
+          "pmid": "29794080", "cite": "Circulation, 2018",
           "source": "https://professional.heart.org/en/science-news/atherosclerotic-cardiovascular-disease-in-south-asians-in-the-united-states-epidemiology"
         },
         {
@@ -42,7 +42,7 @@
         {
           "level": "observational",
           "fact": "In the INTERHEART study, the average age at first heart attack was about 53 in South Asian countries versus about 59 in other countries, and higher risk-factor levels at younger ages explained most of the gap.",
-          "pmid": "17227980",
+          "pmid": "17227980", "cite": "JAMA, 2007",
           "source": "https://mitofit.org/index.php/Joshi_2007_JAMA"
         },
         {
@@ -53,7 +53,7 @@
         {
           "level": "observational",
           "fact": "In UK Biobank, median lipoprotein(a) was about 31 nmol/L in South Asians versus 19 in white participants (and 75 in Black participants), and higher Lp(a) carried similar added heart risk across groups.",
-          "pmid": "33115266",
+          "pmid": "33115266", "cite": "Arterioscler Thromb Vasc Biol, 2021",
           "source": "https://www.ukbiobank.ac.uk/publications/lpa-lipoproteina-concentrations-and-incident-atherosclerotic-cardiovascular-disease-new-insights-from-a-large-national-biobank/"
         },
         {
@@ -74,13 +74,13 @@
         {
           "level": "observational",
           "fact": "Screening Asian Americans only at BMI 25 or above would miss about 36% of those with type 2 diabetes.",
-          "pmid": "25665815",
+          "pmid": "25665815", "cite": "Diabetes Care, 2015",
           "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4407753"
         },
         {
           "level": "observational",
           "fact": "The Pune Maternal Nutrition Study found Indian newborns were smaller than UK babies but carried relatively more body fat, especially central fat: the 'thin-fat' baby.",
-          "pmid": "12586996",
+          "pmid": "12586996", "cite": "Int J Obes Relat Metab Disord, 2003",
           "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC218801"
         },
         {
@@ -91,13 +91,13 @@
         {
           "level": "hypothesis",
           "fact": "The thrifty phenotype hypothesis (Hales and Barker, 1992) proposes that a fetus facing scarce nutrition adapts to store fat and conserve energy, which raises metabolic disease risk when food later becomes plentiful.",
-          "pmid": "1644236",
+          "pmid": "1644236", "cite": "Diabetologia, 1992",
           "source": "https://en.wikipedia.org/wiki/Developmental_origins_of_health_and_disease"
         },
         {
           "level": "observational",
           "fact": "People exposed to the Dutch Hunger Winter famine around conception still showed different DNA methylation of the IGF2 gene about 60 years later, compared with their unexposed siblings.",
-          "pmid": "18955703",
+          "pmid": "18955703", "cite": "Proc Natl Acad Sci U S A, 2008",
           "source": "https://molepi.nl/2021/06/persistent-epigenetic-differences-associated-with-prenatal-exposure-to-famine-in-humans"
         },
         {

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { siteJsonLd } from '../lib/seo.js';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 
 const signalsMap = import.meta.glob('../content/signals/*.md', { eager: true });
 const allSignals = Object.values(signalsMap);
@@ -206,6 +207,19 @@ const featuredPosts = featuredSlugs.map((slug) => bySlug[slug]).filter(Boolean);
   </section>
 
   <hr class="section-divider" />
+
+  <!-- ══════════════════════════════════════
+       FREE GUIDE SIGNUP
+       ══════════════════════════════════════ -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-6" data-reveal="fade">
+      <NewsletterSignup source="home" />
+      <p class="text-sm text-slate-500 text-center -mt-2">
+        Have South Asian roots? Subscribers also get the <a href="/reset/desi/" class="text-green-accent font-semibold hover:underline">Desi Heart &amp; Sugar Reset</a>.
+        <a href="/reset/" class="text-green-accent font-semibold hover:underline">See what's in the guide &rarr;</a>
+      </p>
+    </div>
+  </section>
 
   <!-- ══════════════════════════════════════
        MANIFESTO

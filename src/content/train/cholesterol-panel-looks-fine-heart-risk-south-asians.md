@@ -9,7 +9,7 @@ series: "roots"
 region: "south-asian"
 ---
 
-In the INTERHEART study, the average age of a first heart attack was about 53 in South Asian countries and about 59 everywhere else, and the gap was mostly explained by higher risk-factor levels showing up earlier in life [Lancet, 2007](https://pubmed.ncbi.nlm.nih.gov/17227980/). Six years is a long time to lose. What makes it worse is that the standard tools doctors use to flag risk often miss it, because the thing driving the risk doesn't always show up on the panel they order.
+In the INTERHEART study, the average age of a first heart attack was about 53 in South Asian countries and about 59 everywhere else, and the gap was mostly explained by higher risk-factor levels showing up earlier in life [JAMA, 2007](https://pubmed.ncbi.nlm.nih.gov/17227980/). Six years is a long time to lose. What makes it worse is that the standard tools doctors use to flag risk often miss it, because the thing driving the risk doesn't always show up on the panel they order.
 
 This is the second part of a pattern. We've already covered [why diabetes arrives earlier and at a lower weight](https://selfhealthliving.com/train/why-diabetes-arrives-earlier-lighter-south-asians/) in people of South Asian ancestry. The heart story runs on a parallel track, and it shares some of the same biology. But it has one extra wrinkle: the cholesterol number most people quote, total or LDL cholesterol, can look perfectly ordinary while the more dangerous numbers hide underneath.
 
@@ -33,7 +33,7 @@ The practical translation: if a calculator says your risk is borderline, your an
 
 There's one more particle worth naming. Lipoprotein(a), written Lp(a), is an LDL-like particle with an extra sticky protein attached. Your level is set largely by genetics and barely moves with diet or exercise, which is exactly why it's worth measuring once. The 2018 guideline lists an Lp(a) of 50 mg/dL (125 nmol/L) or higher as a risk-enhancing factor [Circulation, 2019](https://pubmed.ncbi.nlm.nih.gov/30586774/).
 
-In UK Biobank, median Lp(a) differed by ancestry, and crucially, a high level carried similar added heart risk across every group [European Heart Journal, 2021](https://pubmed.ncbi.nlm.nih.gov/33115266/).
+In UK Biobank, median Lp(a) differed by ancestry, and crucially, a high level carried similar added heart risk across every group [Arterioscler Thromb Vasc Biol, 2021](https://pubmed.ncbi.nlm.nih.gov/33115266/).
 
 | Ancestry (UK Biobank) | Median Lp(a) |
 |---|---|

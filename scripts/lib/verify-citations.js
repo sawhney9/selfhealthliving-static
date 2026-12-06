@@ -80,6 +80,54 @@ async function lookup(pmids) {
   return records
 }
 
+// The link text names the journal and year the writer believes it is citing
+// ("J Am Coll Cardiol, 2019"). A wrong PMID can still share common words with
+// the claim, so the label is a second check: four published posts linked
+// unrelated papers (an Alzheimer's review, a mouse study) under labels like
+// "NEJM, 1995" that PubMed contradicts.
+const JOURNAL_ALIASES = {
+  nejm: 'n engl j med',
+  pnas: 'proc natl acad sci u s a',
+  jacc: 'j am coll cardiol',
+  jama: 'jama',
+}
+const FILLER = new Set(['of', 'the', 'and', 'journal'])
+
+const journalTokens = name =>
+  (JOURNAL_ALIASES[name.toLowerCase().replace(/[^a-z]/g, '')] || name)
+    .toLowerCase()
+    .replace(/&/g, ' ')
+    .split(/[^a-z]+/)
+    .filter(t => t && !FILLER.has(t))
+
+// "British Journal of Sports Medicine" matches "Br J Sports Med", and
+// "Int J Obes" matches "Int J Obes Relat Metab Disord": every token of the
+// shorter name must start (or be the start of) a token of the longer one, in order.
+function sameJournal(a, b) {
+  let [short, long] = [journalTokens(a), journalTokens(b)]
+  if (short.length > long.length) [short, long] = [long, short]
+  if (!short.length) return true
+  let i = 0
+  for (const t of long) {
+    const s = short[i]
+    if (s && (t.startsWith(s) || s.startsWith(t))) i++
+  }
+  return i === short.length
+}
+
+// Labels without a year ("PubMed", "LIFTMOR trial") aren't journal citations
+// and are left to the term check alone.
+function labelProblem(linkText, rec) {
+  const year = linkText.match(/\b(19|20)\d{2}\b/)?.[0]
+  if (!year) return null
+  const journal = linkText.slice(0, linkText.indexOf(year)).replace(/[,\s]+$/, '')
+  if (rec.year && year !== rec.year) return `Labelled ${year}, but PubMed says ${rec.year}`
+  if (journal && rec.journal && !sameJournal(journal, rec.journal)) {
+    return `Labelled "${journal}", but PubMed says "${rec.journal}"`
+  }
+  return null
+}
+
 /**
  * @returns {{citations: Array, ok: boolean, content: string}}
  *   Citations that do not resolve, or that resolve to an unrelated paper, are
@@ -114,7 +162,12 @@ export async function verifyCitations(markdown, postTitle = '') {
     )
     c.shared = [...shared]
 
-    if (shared.size === 0) {
+    const problem = labelProblem(c.linkText, rec)
+    if (problem) {
+      c.status = 'mismatch'
+      c.detail = problem
+      content = content.replaceAll(c.raw, c.linkText)
+    } else if (shared.size === 0) {
       c.status = 'mismatch'
       c.detail = 'Paper shares no subject terms with the claim or the article'
       content = content.replaceAll(c.raw, c.linkText)

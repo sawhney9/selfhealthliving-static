@@ -98,7 +98,7 @@ This is a Tuesday dish. Fifteen minutes of prep, five minutes of cooking, one pa
 
 Doubanjiang (豆瓣酱) is the reason this works. It is broad beans and chilies fermented with salt, sometimes for a year or more, which breaks proteins down into free glutamates. That is the same savory compound that makes parmesan and soy sauce taste deep. You are not adding heat so much as adding a base note that a fresh chili can never reach. Fry it in hot oil until the oil runs red and the raw edge cooks off, roughly ninety seconds. Skip this step and the dish tastes flat and slightly bitter.
 
-The tofu is your protein backbone, and soy earns its place beyond the macros. A meta-analysis of 38 controlled trials found that swapping animal protein for soy protein lowered LDL cholesterol by around 13 percent ([NEJM, 1995](https://pubmed.ncbi.nlm.nih.gov/7623805/)). That effect scales with intake, and a bowl built on 600-plus grams of tofu is a meaningful dose.
+The tofu is your protein backbone, and soy earns its place beyond the macros. A meta-analysis of 38 controlled trials found that swapping animal protein for soy protein lowered LDL cholesterol by around 13 percent ([NEJM, 1995](https://pubmed.ncbi.nlm.nih.gov/7596371/)). That effect scales with intake, and a bowl built on 600-plus grams of tofu is a meaningful dose.
 
 ## The four ingredients pulling the weight
 

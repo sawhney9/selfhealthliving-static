@@ -59,6 +59,18 @@ export const TOOLS = [
     band: { low: 90 },
   },
   {
+    slug: 'asian-bmi-calculator',
+    title: 'Asian BMI',
+    blurb: 'Your BMI against both the standard cutoffs and the lower Asian ones (23 and 27.5) that South Asian and other Asian adults should use.',
+    unit: '',
+    digits: 1,
+    storageKey: 'shl_calc_bmi',
+    group: 'Fitness',
+    better: 'lower',
+    // Asian cutoffs: risk starts rising at 23 (WHO expert consultation, 2004).
+    band: { low: 18.5, high: 23 },
+  },
+  {
     slug: 'waist-to-height-ratio',
     title: 'Waist-to-Height Ratio',
     blurb: 'A tape-measure metric that tracks visceral fat and metabolic risk better than BMI, and is easy to re-check monthly.',

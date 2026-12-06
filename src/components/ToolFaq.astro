@@ -21,7 +21,7 @@ const faqs = faqsFor(tool);
             {link && (
               <>
                 {' '}
-                <a href={link.href} class="text-green-accent font-semibold hover:underline">{link.text} &rarr;</a>
+                <a href={link.href} {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} class="text-green-accent font-semibold hover:underline">{link.text} &rarr;</a>
               </>
             )}
           </p>

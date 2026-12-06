@@ -84,7 +84,7 @@ Shrimp cook in about two minutes a side. They tell you when they are done: the f
 
 **Garlic** does more than flavor the oil. Its organosulfur compounds, chiefly allicin, formed when you crush or slice raw cloves, are the basis for garlic's modest blood-pressure and vascular effects. Slicing rather than mincing here is a texture choice, giving you soft golden chips instead of a paste, but either way you get the compounds.
 
-**Dried chili and sweet pimentón** bring warmth and a smoky red depth without any real heat if you keep the flakes light. Capsaicin, the compound in chili, has been linked to lower mortality in large cohorts: in an Italian study of over 22,000 adults, regular chili pepper consumption was associated with lower all-cause and cardiovascular death, independent of overall diet quality [JACC, 2019](https://pubmed.ncbi.nlm.nih.gov/31865964/). Association, not proof, but it costs you nothing to enjoy a little heat.
+**Dried chili and sweet pimentón** bring warmth and a smoky red depth without any real heat if you keep the flakes light. Capsaicin, the compound in chili, has been linked to lower mortality in large cohorts: in an Italian study of over 22,000 adults, regular chili pepper consumption was associated with lower all-cause and cardiovascular death, independent of overall diet quality [J Am Coll Cardiol, 2019](https://pubmed.ncbi.nlm.nih.gov/31856971/). Association, not proof, but it costs you nothing to enjoy a little heat.
 
 **Parsley and lemon at the end** are what make the dish taste finished rather than just cooked. Acid lifts the fat and the garlic, and raw parsley adds a green sharpness that a long-cooked herb never gives you. Do not skip this step and do not add the lemon early, or you flatten everything.
 

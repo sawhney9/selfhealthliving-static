@@ -96,7 +96,7 @@ Branzino (European sea bass) is a lean, mild fish with skin that crisps like a c
 | Cod | Low | Low-moderate | Yes |
 | Swordfish, king mackerel | High | Moderate | Occasional at most |
 
-The payoff for eating fish regularly is real. In older adults, higher blood levels of long-chain omega-3s from seafood were associated with about a 27% lower risk of total mortality and notably lower cardiovascular death over roughly 16 years of follow-up ([JAMA Intern Med, 2013](https://pubmed.ncbi.nlm.nih.gov/23546563/)). That is an association, not a guarantee, but it is a consistent one, and branzino lets you collect on it without the mercury tax. If your grocer only has whole branzino, ask them to fillet it. Sea bream, snapper, or even cod fillets all work in this broth.
+The payoff for eating fish regularly is real. In older adults, higher blood levels of long-chain omega-3s from seafood were associated with about a 27% lower risk of total mortality and notably lower cardiovascular death over roughly 16 years of follow-up ([Ann Intern Med, 2013](https://pubmed.ncbi.nlm.nih.gov/23546563/)). That is an association, not a guarantee, but it is a consistent one, and branzino lets you collect on it without the mercury tax. If your grocer only has whole branzino, ask them to fillet it. Sea bream, snapper, or even cod fillets all work in this broth.
 
 ## What's carrying the flavor
 
