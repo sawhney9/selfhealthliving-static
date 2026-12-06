@@ -90,6 +90,26 @@ import { faqJsonLd } from '../../lib/toolFaqs.js';
       <p class="mt-4">BMI = weight in kilograms ÷ (height in meters)². The Asian cutoffs are the public health action points from a World Health Organization expert consultation (<a href="https://pubmed.ncbi.nlm.nih.gov/14726171/" target="_blank" rel="noopener" class="text-green-accent font-semibold hover:underline">Lancet, 2004</a>). The American Diabetes Association recommends diabetes screening for Asian Americans from a BMI of 23 (<a href="https://pubmed.ncbi.nlm.nih.gov/25665815/" target="_blank" rel="noopener" class="text-green-accent font-semibold hover:underline">Diabetes Care, 2015</a>).</p>
     </div>
 
+    <div class="glass-card p-6 md:p-8 mb-8 text-sm text-slate-600 leading-relaxed">
+      <h2 class="font-display font-bold text-lg text-slate-900 mb-3">BMI can't tell muscle from fat</h2>
+      <p class="mb-3">BMI only knows your height and weight. Muscle is dense and heavy, so someone who lifts regularly can land in the "increased risk" range while carrying little body fat, and someone with a "healthy" BMI can still carry too much fat around the organs.</p>
+      <p class="mb-3"><strong class="text-slate-900">If you've had a DEXA scan</strong> showing your body fat percentage is in a healthy range and most of your weight is muscle, these BMI categories don't describe you. Your body composition is the better guide.</p>
+      <p>No DEXA? Your waist is the free version of the same check. Keep it under half your height with the <a href="/tools/waist-to-height-ratio/" class="text-green-accent font-semibold hover:underline">waist-to-height calculator</a>, and look at your blood sugar and cholesterol alongside your BMI.</p>
+    </div>
+
+    <div class="glass-card p-6 md:p-8 mb-8 text-sm text-slate-600 leading-relaxed">
+      <h2 class="font-display font-bold text-lg text-slate-900 mb-3">How to bring it down without losing muscle</h2>
+      <p class="mb-3">The goal is to lose fat, not just weight. Crash diets take muscle with them, and muscle is what keeps blood sugar in check as you age. In the Diabetes Prevention Program, modest weight loss plus 150 minutes of activity a week cut the progression to type 2 diabetes by 58% (<a href="https://pubmed.ncbi.nlm.nih.gov/11832527/" target="_blank" rel="noopener" class="text-green-accent font-semibold hover:underline">NEJM, 2002</a>).</p>
+      <ul class="space-y-2 list-disc pl-5">
+        <li><strong class="text-slate-900">Eat protein at every meal,</strong> about 30 grams, so the weight you lose is fat rather than muscle. <a href="/train/anabolic-resistance-protein-after-50/" class="text-green-accent font-semibold hover:underline">Why it takes more protein after 50</a></li>
+        <li><strong class="text-slate-900">Lift something heavy twice a week</strong> to keep and rebuild muscle while the fat comes off. <a href="/train/strength-training-after-40/" class="text-green-accent font-semibold hover:underline">Strength training after 40</a></li>
+        <li><strong class="text-slate-900">Walk after meals and build to 150 minutes a week.</strong> <a href="/train/zone-2-cardio-rebuild-mitochondria/" class="text-green-accent font-semibold hover:underline">The easy cardio that does the most</a></li>
+        <li><strong class="text-slate-900">Fill up on fiber</strong> from vegetables, dal and beans, and cut back on refined flour and white rice. <a href="/train/fiber-gap-longevity-nutrient/" class="text-green-accent font-semibold hover:underline">The fiber gap</a></li>
+        <li><strong class="text-slate-900">Track your waist, not just the scale.</strong> When you're strength training, your waist often shrinks while your weight barely moves.</li>
+      </ul>
+      <p class="mt-4">Want it as a step-by-step plan? <a href="/reset/" class="text-green-accent font-semibold hover:underline">Get the free Heart &amp; Sugar Reset guide &rarr;</a></p>
+    </div>
+
     <ToolFaq tool="asian-bmi-calculator" />
 
     <NewsletterSignup region="south-asian" source="tool" />
@@ -164,6 +184,7 @@ import { faqJsonLd } from '../../lib/toolFaqs.js';
           </div>
         </div>
         <p class="text-sm text-slate-500">${a.note}</p>
+        ${bmi >= 23 ? '<p class="text-sm text-slate-500 mt-2"><strong class="text-slate-700">Lift a lot?</strong> If a DEXA scan shows your body fat is in a healthy range and most of your weight is muscle, these categories don\'t apply to you.</p>' : ''}
       `;
       trend.ready(bmi, { inputs: { weight_kg: Math.round(kg * 10) / 10, height_cm: Math.round(meters * 1000) / 10 } });
     });
