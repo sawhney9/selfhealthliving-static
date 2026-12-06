@@ -95,7 +95,7 @@ Berbere is the whole game. It is a red spice blend built on chilies, fenugreek, 
 
 **Legumes as the main event.** Eating legumes four or more times a week was associated with a roughly 22 percent lower risk of coronary heart disease compared with eating them less than once a week, in a long-running follow-up of US adults ([Arch Intern Med, 2001](https://pubmed.ncbi.nlm.nih.gov/11718588/)). Association, not proof, but it points the same direction as everything else we know about pulses.
 
-**The cholesterol angle** is more direct. A meta-analysis of controlled trials found that eating about one serving of pulses a day (roughly 130 grams) lowered LDL cholesterol by about 5 percent ([CMAJ, 2014](https://pubmed.ncbi.nlm.nih.gov/24803651/)). That is a real, measurable effect from food you would eat anyway.
+**The cholesterol angle** is more direct. A meta-analysis of controlled trials found that eating about one serving of pulses a day (roughly 130 grams) lowered LDL cholesterol by about 5 percent ([CMAJ, 2014](https://pubmed.ncbi.nlm.nih.gov/24710915/)). That is a real, measurable effect from food you would eat anyway.
 
 **The chili in the berbere** is not just heat. In a large Chinese cohort, people who ate spicy food six or seven days a week had about a 14 percent lower risk of death over the study period than those who ate it less than once a week ([BMJ, 2015](https://pubmed.ncbi.nlm.nih.gov/26242395/)). Observational, so read it gently, but the mechanism (capsaicin's effects on inflammation and metabolism) is plausible and the direction is consistent.
 

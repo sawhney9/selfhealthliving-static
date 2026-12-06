@@ -76,6 +76,32 @@ export const TOOL_FAQS = {
   ],
 };
 
+TOOL_FAQS['asian-bmi-calculator'] = [
+  {
+    q: 'Why are BMI cutoffs lower for Asian people?',
+    a: 'At the same BMI, many Asian populations carry more body fat, especially around the organs, and develop type 2 diabetes and heart disease at lower weights. A World Health Organization expert consultation reviewed this and recommended extra action points for Asian populations at a BMI of 23 and 27.5, below the standard 25 and 30.',
+    link: { href: 'https://pubmed.ncbi.nlm.nih.gov/14726171/', text: 'Lancet, 2004' },
+  },
+  {
+    q: 'What do 23 and 27.5 mean for me?',
+    a: 'With the Asian cutoffs, 18.5 to 22.9 is the lower-risk range, 23 to 27.4 means increased risk, and 27.5 or above means high risk. These are risk markers for a population, not a diagnosis, but they are a good reason to check your blood sugar and waist size.',
+  },
+  {
+    q: 'Do the Asian cutoffs apply to South Asians?',
+    a: "Yes. The American Diabetes Association recommends diabetes screening for Asian Americans, including South Asians, from a BMI of 23 rather than 25, because screening only from 25 would miss about 36% of Asian Americans who already have type 2 diabetes.",
+    link: { href: '/reset/desi/', text: 'The Desi Heart & Sugar Reset' },
+  },
+  {
+    q: 'Is BMI enough on its own?',
+    a: "No. BMI only knows your height and weight, so it can't see where fat sits. Pair it with your waist-to-height ratio: a waist under half your height is the simplest check for the hidden fat that drives blood sugar and heart risk.",
+    link: { href: '/tools/waist-to-height-ratio/', text: 'Waist-to-height calculator' },
+  },
+  {
+    q: 'What if I lift weights and carry a lot of muscle?',
+    a: 'BMI can overstate risk for very muscular people, because muscle is heavy. If your BMI is high but your waist is under half your height and your blood work is good, your BMI is probably reflecting muscle rather than fat.',
+  },
+];
+
 export function faqsFor(slug) {
   return TOOL_FAQS[slug] || [];
 }

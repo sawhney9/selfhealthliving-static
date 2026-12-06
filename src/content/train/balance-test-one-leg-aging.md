@@ -7,7 +7,7 @@ slug: "balance-test-one-leg-aging"
 description: "A quick single-leg stance reads out vestibular, muscle, and nerve function all at once, and people who fail it tend to die sooner."
 ---
 
-If a 60-year-old cannot stand on one leg for ten seconds, their odds of dying in the next decade are roughly double those of someone the same age who can. That is not a party trick. It came out of a cohort of more than 1,700 adults followed for seven years, where the inability to complete a simple flamingo stand predicted all-cause mortality even after the researchers adjusted for age, sex, body weight, and existing conditions [Br J Sports Med, 2022](https://pubmed.ncbi.nlm.nih.gov/35697504/).
+If a 60-year-old cannot stand on one leg for ten seconds, their odds of dying in the next decade are roughly double those of someone the same age who can. That is not a party trick. It came out of a cohort of more than 1,700 adults followed for seven years, where the inability to complete a simple flamingo stand predicted all-cause mortality even after the researchers adjusted for age, sex, body weight, and existing conditions [Br J Sports Med, 2022](https://pubmed.ncbi.nlm.nih.gov/35728834/).
 
 Balance looks like a party trick. It is actually one of the most demanding things your nervous system does, which is exactly why it fails early and fails informatively.
 

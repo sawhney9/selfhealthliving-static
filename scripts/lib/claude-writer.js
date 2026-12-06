@@ -228,7 +228,7 @@ function rootsFactsBlock() {
   const groups = ROOTS_FACTS.groups
     .map(g => {
       const facts = g.facts
-        .map(f => `  - [${f.level}] ${f.fact}${f.pmid ? ` (PMID ${f.pmid})` : ' (no PMID: state without a link)'}`)
+        .map(f => `  - [${f.level}] ${f.fact}${f.pmid ? ` (cite as [${f.cite}](https://pubmed.ncbi.nlm.nih.gov/${f.pmid}/))` : ' (no PMID: state without a link)'}`)
         .join('\n')
       return `GROUP: ${g.group}\nANGLES:\n${g.angles.map(a => `  - ${a}`).join('\n')}\nFACTS:\n${facts}`
     })
