@@ -98,7 +98,7 @@ TOOL_FAQS['asian-bmi-calculator'] = [
   },
   {
     q: 'What if I lift weights and carry a lot of muscle?',
-    a: 'BMI can overstate risk for very muscular people, because muscle is heavy. If your BMI is high but your waist is under half your height and your blood work is good, your BMI is probably reflecting muscle rather than fat.',
+    a: 'BMI can overstate risk for very muscular people, because muscle is heavy. If a DEXA scan shows your body fat is in a healthy range and most of your weight is muscle, the BMI categories don\'t describe you. Without a DEXA, a waist under half your height and good blood work are good signs that your BMI reflects muscle rather than fat.',
   },
 ];
 
