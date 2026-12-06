@@ -4,6 +4,8 @@ date: "2026-11-09"
 featured_image: "/images/uploads/thin-fat-baby-developmental-origins-south-asian.jpg"
 pillar: "train"
 slug: "thin-fat-baby-metabolism-before-birth"
+series: "roots"
+region: "south-asian"
 ---
 
 A newborn in Pune weighed less than a newborn in Southampton, as you would expect. But when researchers measured what that smaller baby was actually made of, the Indian infants carried proportionally more body fat, concentrated around the middle, while having less muscle. Lighter on the scale, fatter underneath. The researchers called it the "thin-fat" baby, and it has become one of the most quietly important observations in the study of why metabolic disease behaves the way it does across populations ([Int J Obes Relat Metab Disord, 2003](https://pubmed.ncbi.nlm.nih.gov/12586996/)).

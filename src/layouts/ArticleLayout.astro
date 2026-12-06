@@ -2,6 +2,8 @@
 import Layout from './Layout.astro';
 import { articleJsonLd, recipeJsonLd, breadcrumbJsonLd, pageTitle, absoluteUrl, stripToText } from '../lib/seo.js';
 import { relatedPosts, relatedTool } from '../lib/related.js';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { regionOf } from '../lib/region.js';
 
 const { frontmatter, description } = Astro.props;
 const { title, date, featured_image, pillar, slug, recipe } = frontmatter;
@@ -190,6 +192,8 @@ const tool = isPost ? relatedTool(frontmatter) : null;
         </div>
       </div>
     )}
+
+    {isPost && <NewsletterSignup region={regionOf(frontmatter)} />}
 
     {tool && (
       <a href={tool.path} class="mt-12 flex items-center justify-between gap-4 rounded-2xl border border-green-accent/20 bg-green-accent/5 p-5 no-underline hover:border-green-accent/40 transition-colors">

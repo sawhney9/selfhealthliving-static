@@ -5,6 +5,8 @@ featured_image: "/images/uploads/south-asian-lipid-pattern-heart-risk-panel-miss
 pillar: "train"
 slug: "cholesterol-panel-looks-fine-heart-risk-south-asians"
 description: "A standard cholesterol panel can read reassuring in people of South Asian ancestry while the particles that actually drive heart disease run high. Here is what the number misses and what to ask for."
+series: "roots"
+region: "south-asian"
 ---
 
 In the INTERHEART study, the average age of a first heart attack was about 53 in South Asian countries and about 59 everywhere else, and the gap was mostly explained by higher risk-factor levels showing up earlier in life [Lancet, 2007](https://pubmed.ncbi.nlm.nih.gov/17227980/). Six years is a long time to lose. What makes it worse is that the standard tools doctors use to flag risk often miss it, because the thing driving the risk doesn't always show up on the panel they order.

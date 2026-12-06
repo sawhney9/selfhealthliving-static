@@ -1,0 +1,67 @@
+---
+// Landing page for the general signup gift: the one link to share in bios,
+// posts and reels. The Roots edition for South Asians is at /reset/desi/.
+import Layout from '../../layouts/Layout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+
+const steps = [
+  ['The blood tests most checkups skip', 'Five numbers worth asking your doctor about, and the free calculators that make sense of them.'],
+  ['What the scale misses', 'The tape-measure check that tracks the fat that matters, and why your weight alone can mislead you.'],
+  ['Protein first', 'How much you need after 40 to keep your muscle, and easy ways to get there, vegetarian included.'],
+  ['Keep the bread, pasta and rice', 'The eating order that blunts blood-sugar spikes, from a real clinical trial.'],
+  ['The 10-minute habit after meals', 'What to do after dinner that flattens the spike.'],
+  ['Why yoga and walking aren\'t enough', 'A 20-minute home routine to keep the muscle that soaks up blood sugar.'],
+  ['Sleep, then re-test', 'What to protect, what to repeat at three months, and how to see the change.'],
+];
+---
+
+<Layout
+  title="The Heart & Sugar Reset: Free 7-Step Guide for 40+ | Self Health Living"
+  description="A free 7-step guide to protecting your blood sugar and heart after 40. Plain English, backed by research, no expensive tests or supplements. Includes a Roots edition for South Asians."
+>
+  <div class="py-14 px-6 md:px-12 max-w-3xl mx-auto w-full">
+    <span class="inline-flex items-center px-3 py-1 bg-green-accent/10 border border-green-accent/20 rounded-full text-xs font-bold text-green-accent uppercase tracking-wider mb-4">
+      Free guide
+    </span>
+    <h1 class="font-display font-black text-4xl sm:text-5xl text-slate-900 tracking-tight mb-4">
+      The Heart &amp; Sugar Reset
+    </h1>
+    <p class="text-lg text-slate-500 leading-relaxed mb-4">
+      Seven steps to protect your blood sugar and your heart after 40.
+    </p>
+    <p class="text-base text-slate-600 leading-relaxed mb-2">
+      Blood sugar and heart trouble usually build for years behind "normal" checkup results. This guide covers what to test, what to measure, and the everyday habits with the strongest evidence behind them, in plain English and without expensive tests or supplements.
+    </p>
+
+    <NewsletterSignup
+      heading="Get the free guide"
+      blurb="Sign up for SelfHealth Weekly and the guide arrives in your welcome email. One email a week after that, and you can unsubscribe anytime."
+    />
+
+    <h2 class="font-display font-bold text-2xl text-slate-900 mb-5">What's inside</h2>
+    <ol class="space-y-4 mb-10 list-none pl-0">
+      {steps.map(([title, body], i) => (
+        <li class="flex gap-4">
+          <span class="flex-none w-8 h-8 rounded-full bg-green-accent text-white font-bold text-sm flex items-center justify-center">{i + 1}</span>
+          <span>
+            <span class="block font-semibold text-slate-900">{title}</span>
+            <span class="block text-sm text-slate-600 leading-relaxed">{body}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="rounded-2xl border border-black/8 bg-white p-6 mb-10">
+      <span class="block text-xs font-semibold uppercase tracking-wider text-green-accent mb-1">Roots edition, included</span>
+      <h2 class="font-display font-bold text-xl text-slate-900 m-0 mb-2">Have South Asian roots?</h2>
+      <p class="text-sm text-slate-600 leading-relaxed mb-3">
+        Subscribers also get the Desi Heart &amp; Sugar Reset: what you rarely hear at a checkup about South Asian risk, from why diabetes screening starts at a lower weight to the "thin-fat" baby research, and how to make traditional food work for you.
+      </p>
+      <a href="/reset/desi/" class="text-sm text-green-accent font-semibold hover:underline">See what's in the Desi edition &rarr;</a>
+    </div>
+
+    <p class="text-xs text-slate-400 leading-relaxed border-t border-black/6 pt-6">
+      <strong class="text-slate-500">Education only, not medical advice.</strong> Talk to your doctor before changing your diet, exercise or medication.
+    </p>
+  </div>
+</Layout>

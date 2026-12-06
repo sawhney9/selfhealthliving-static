@@ -1,0 +1,63 @@
+---
+// Landing page for the Roots edition of the signup gift, for South Asian readers.
+// The general guide's landing page is /reset/.
+import Layout from '../../../layouts/Layout.astro';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
+
+const steps = [
+  ['Why a "normal" BMI may not be normal for you', 'Diabetes screening for South Asians starts at 23, not 25. And why it may trace back to before you were born.'],
+  ['The blood tests most checkups skip', 'Including the one-time test for inherited heart risk that runs higher in South Asians.'],
+  ['Keep the roti and rice', 'Our food was never the problem. How to eat the thali in the order that blunts blood-sugar spikes.'],
+  ['Protein that works for vegetarians', 'Protein roti, loaded chilla and other twists on dishes you already make.'],
+  ['The 10-minute habit after meals', 'What to do after dinner that flattens the spike.'],
+  ['Why lifting matters even more for us', 'A 20-minute home routine built on baithak, dand and surya namaskar.'],
+  ['Late-night calls and your blood sugar', 'On calls with US or European teams at 1am? How to protect your sleep, and why it matters.'],
+];
+---
+
+<Layout
+  title="The Desi Heart & Sugar Reset: Free Guide for South Asians 40+ | Self Health Living"
+  description="A free 7-step guide to protecting your blood sugar and heart, written for South Asians 40+. Plain English, backed by research, no expensive tests or supplements."
+>
+  <div class="py-14 px-6 md:px-12 max-w-3xl mx-auto w-full">
+    <span class="inline-flex items-center px-3 py-1 bg-green-accent/10 border border-green-accent/20 rounded-full text-xs font-bold text-green-accent uppercase tracking-wider mb-4">
+      Free guide
+    </span>
+    <h1 class="font-display font-black text-4xl sm:text-5xl text-slate-900 tracking-tight mb-4">
+      The Desi Heart &amp; Sugar Reset
+    </h1>
+    <p class="text-lg text-slate-500 leading-relaxed mb-4">
+      Seven steps to protect your blood sugar and your heart, written for South Asians 40+.
+    </p>
+    <p class="text-base text-slate-600 leading-relaxed mb-2">
+      If you have South Asian roots, diabetes tends to show up earlier and at a lower weight, and a cholesterol panel that looks fine can hide real heart risk. The usual rules of thumb weren't built around you. This guide covers what to test, what to measure, and the everyday habits with the strongest evidence behind them, in plain English.
+    </p>
+
+    <NewsletterSignup
+      region="south-asian"
+      heading="Get the free guide"
+      blurb="Sign up for SelfHealth Weekly and the guide arrives in your welcome email, along with the general Heart & Sugar Reset. One email a week after that, and you can unsubscribe anytime."
+    />
+
+    <h2 class="font-display font-bold text-2xl text-slate-900 mb-5">What's inside</h2>
+    <ol class="space-y-4 mb-10 list-none pl-0">
+      {steps.map(([title, body], i) => (
+        <li class="flex gap-4">
+          <span class="flex-none w-8 h-8 rounded-full bg-green-accent text-white font-bold text-sm flex items-center justify-center">{i + 1}</span>
+          <span>
+            <span class="block font-semibold text-slate-900">{title}</span>
+            <span class="block text-sm text-slate-600 leading-relaxed">{body}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <p class="text-sm text-slate-600 leading-relaxed mb-10">
+      Want the background first? Read <a href="/train/why-diabetes-arrives-earlier-lighter-south-asians/" class="text-green-accent font-semibold hover:underline">why diabetes arrives earlier and lighter in South Asians</a> and <a href="/train/cholesterol-panel-looks-fine-heart-risk-south-asians/" class="text-green-accent font-semibold hover:underline">the cholesterol panel that looks fine but hides heart risk</a>.
+    </p>
+
+    <p class="text-xs text-slate-400 leading-relaxed border-t border-black/6 pt-6">
+      <strong class="text-slate-500">Education only, not medical advice.</strong> Talk to your doctor before changing your diet, exercise or medication.
+    </p>
+  </div>
+</Layout>

@@ -4,6 +4,8 @@ date: "2026-11-01"
 featured_image: "/images/uploads/south-asian-diabetes-earlier-lower-weight.jpg"
 pillar: "train"
 slug: "why-diabetes-arrives-earlier-lighter-south-asians"
+series: "roots"
+region: "south-asian"
 ---
 
 The American Diabetes Association tells doctors to start screening most adults for diabetes at a body mass index of 25. For Asian Americans, including South Asians, it moves the line down to 23. That two-point difference is not a rounding error. It reflects a hard fact: at the same weight on the scale, a person of South Asian ancestry tends to carry more of the fat that drives diabetes and less of the muscle that protects against it.

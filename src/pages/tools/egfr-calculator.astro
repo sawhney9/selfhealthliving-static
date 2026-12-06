@@ -3,12 +3,16 @@ import Layout from '../../layouts/Layout.astro';
 import AccountPanel from '../../components/AccountPanel.astro';
 import SaveReading from '../../components/SaveReading.astro';
 import ImproveTips from '../../components/ImproveTips.astro';
+import ToolFaq from '../../components/ToolFaq.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { faqJsonLd } from '../../lib/toolFaqs.js';
 ---
 
 <Layout
   title="eGFR Calculator (CKD-EPI 2021) | Self Health Living"
   description="Estimate kidney function (eGFR) from serum creatinine, age, and sex using the race-free CKD-EPI 2021 equation, and track it over time."
   currentPillar="tools"
+  jsonLd={faqJsonLd('egfr-calculator')}
 >
   <div class="py-14 px-6 md:px-12 max-w-3xl mx-auto w-full relative">
     <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-green-accent mb-4">
@@ -66,6 +70,10 @@ import ImproveTips from '../../components/ImproveTips.astro';
       <p class="mb-3">This uses the 2021 CKD-EPI creatinine equation, the race-free version US labs now report: 142 × min(Scr/κ, 1)<sup>α</sup> × max(Scr/κ, 1)<sup>−1.200</sup> × 0.9938<sup>age</sup>, × 1.012 for females. κ is 0.7 for females and 0.9 for males. α is −0.241 for females and −0.302 for males.</p>
       <p>Stages follow KDIGO: G1 is 90 or above, G2 is 60–89, G3a is 45–59, G3b is 30–44, G4 is 15–29, and G5 is below 15 mL/min/1.73m². A single low reading isn't chronic kidney disease, which needs reduced function for 3 months or more. Very muscular people, people with very low muscle mass, and high-protein or creatine users can see creatinine-based eGFR skewed. Cystatin C gives a cross-check.</p>
     </div>
+
+    <ToolFaq tool="egfr-calculator" />
+
+    <NewsletterSignup />
 
     <p class="text-xs text-slate-400 leading-relaxed border-t border-black/6 pt-6">
       <strong class="text-slate-500">Not medical advice.</strong> This calculator is for informational purposes only and isn't a substitute for professional medical advice, diagnosis, or treatment. It's for adults 18 and over. Always talk to your doctor about your lab results.
