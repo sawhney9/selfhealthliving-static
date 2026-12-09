@@ -8,6 +8,7 @@ import { verifyCitations, summarize } from './lib/verify-citations.js'
 import { fetchStockImage } from './lib/pexels.js'
 import { saveDraft } from './lib/draft-store.js'
 import { sendDraftReview } from './lib/email.js'
+import { repairInternalLinks } from './lib/internal-links.js'
 
 const REQUIRED_VARS = [
   'ANTHROPIC_API_KEY', 'RESEND_API_KEY', 'PEXELS_API_KEY', 'REVIEW_EMAIL',
@@ -25,18 +26,14 @@ function checkEnv() {
   }
 }
 
-// The writer sometimes invents internal slugs, which ship as 404s. Unlink any
-// site-relative link that isn't a real published page, keeping its text.
+// The writer sometimes drifts from the real URLs (short slugs, absolute links,
+// no trailing slash). Repair those to the real page; unlink only what can't be matched.
 let knownUrls = new Set()
 function stripUnknownLinks(post) {
-  let removed = 0
-  post.content = post.content.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (all, text, href) => {
-    const path = href.split(/[?#]/)[0].replace(/\/?$/, '/')
-    if (knownUrls.has(path)) return all
-    removed++
-    return text
-  })
-  if (removed) console.log(`  Internal links: ${removed} unknown URL(s) unlinked`)
+  const { content, fixed, removed } = repairInternalLinks(post.content, knownUrls)
+  post.content = content
+  for (const f of fixed) console.log(`  Internal link repaired: ${f}`)
+  if (removed.length) console.log(`  Internal links: ${removed.length} unmatched URL(s) unlinked: ${removed.join(', ')}`)
 }
 
 // Runs before the review email so the editor never sees a citation we haven't
