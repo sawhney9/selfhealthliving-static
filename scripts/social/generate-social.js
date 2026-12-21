@@ -3,8 +3,9 @@
 //
 //   node scripts/social/generate-social.js <slug> [<slug> ...] [--out DIR] [--no-email]
 //
-// Health posts (train, including Roots) become 5 black text slides and a reel
-// built from them. Recipes (fuel) reuse the existing ingredient reel in
+// Health posts (train, including Roots) become 5 text slides and a reel built
+// from them, with a free Pexels video clip behind each slide (black if Pexels
+// has nothing or PEXELS_API_KEY is unset). Recipes (fuel) reuse the existing ingredient reel in
 // scripts/reel/. Every post gets an Instagram caption, a YouTube Shorts title
 // and description, and a TikTok caption.
 import Anthropic from '@anthropic-ai/sdk'
@@ -21,6 +22,7 @@ const MODEL = 'claude-opus-4-8'
 const SITE = 'https://selfhealthliving.com'
 const ACCENT = '#00A36C'
 const FFMPEG = process.env.REEL_FFMPEG || 'ffmpeg'
+const PYTHON = process.env.REEL_PYTHON || 'python3'
 const ROOTS_MARKER = 'For education only, not medical advice'
 
 const HEALTH_DISCLAIMER = 'Education only, not medical advice. Talk to your doctor before making changes.'
@@ -63,6 +65,7 @@ const CAPTION_PROPS = {
   youtube_title: { type: 'string' },
   youtube_description: { type: 'string' },
   tiktok_caption: { type: 'string' },
+  voiceover_script: { type: 'string' },
 }
 const CAPTION_KEYS = Object.keys(CAPTION_PROPS)
 
@@ -73,8 +76,8 @@ const SLIDES_SCHEMA = {
       type: 'array',
       items: {
         type: 'object',
-        properties: { big: { type: 'string' }, small: { type: 'string' } },
-        required: ['big', 'small'],
+        properties: { big: { type: 'string' }, small: { type: 'string' }, bg_query: { type: 'string' } },
+        required: ['big', 'small', 'bg_query'],
         additionalProperties: false,
       },
     },
@@ -103,6 +106,7 @@ CAPTIONS
 - youtube_title: under 70 characters, curiosity-driven but accurate, ending with " #shorts".
 - youtube_description: 2 to 3 sentences, then a line "Read more: ${SITE}".
 - tiktok_caption: one or two punchy sentences plus 3 hashtags, under 220 characters.
+- voiceover_script: 45 to 55 words (about 20 seconds spoken, the length of the reel) for the editor to read aloud over the reel, in the same order as the reel. Conversational and calm, like telling a friend; the first sentence is the hook and must work in under 3 seconds. Write numbers exactly as the article gives them. No "link in bio" and no disclaimer.
 - Plain text only. No emojis except at most one in the Instagram hook line.`
 
 async function ask(prompt, schema) {
@@ -128,6 +132,7 @@ SLIDES (exactly 5)
 - "big": at most 7 words. Use a line break (\\n) to split it into two lines when longer than 3 words. A striking number on its own is fine ("23% vs 12%").
 - "small": one or two plain sentences, at most 24 words, that back up the headline.
 - No hashtags, no "link in bio" on the slides (added automatically).
+- "bg_query": a 2 to 4 word stock VIDEO search for a muted background clip that sets the mood of the slide, e.g. "morning coffee pour", "overhead dinner table", "candle bedroom night", "hands lifting dumbbell". Faces must not be the subject: prefer hands, food from above, kitchens, objects, light, nature. Never hospitals, needles, pills, sick or overweight bodies, or anything that suggests a person has a condition. Use a different query for each slide.
 
 ${RULES}
 
@@ -161,22 +166,82 @@ function unmatchedNumbers(texts, source) {
   return [...found]
 }
 
-// ---- rendering -----------------------------------------------------------------
-function readSeconds(s) {
-  const words = `${s.big} ${s.small}`.split(/\s+/).length
-  return Math.min(7.5, Math.max(3.5, 1.8 + words * 0.2))
+// ---- background clips (Pexels) ---------------------------------------------------
+// One portrait clip per slide, free to use with no attribution required. The
+// clip links go in the email so there's a record of where each came from.
+const BG_FALLBACK = 'morning light kitchen'
+
+async function pexelsClip(query, used, dir, i) {
+  const url = `https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&orientation=portrait&per_page=10`
+  const res = await fetch(url, { headers: { Authorization: process.env.PEXELS_API_KEY } })
+  if (!res.ok) throw new Error(`Pexels ${res.status}`)
+  for (const v of (await res.json()).videos || []) {
+    if (used.has(v.id) || v.duration < 6) continue
+    const file = (v.video_files || [])
+      .filter(f => f.height >= 1280 && f.width < f.height)
+      .sort((a, b) => Math.abs(a.height - 1920) - Math.abs(b.height - 1920))[0]
+    if (!file) continue
+    const dl = await fetch(file.link)
+    if (!dl.ok) continue
+    const path = join(dir, `bg-${i + 1}.mp4`)
+    writeFileSync(path, Buffer.from(await dl.arrayBuffer()))
+    used.add(v.id)
+    return { path, url: v.url, by: v.user?.name || 'Pexels', query }
+  }
+  return null
 }
 
-function buildSlideReel(slides, slideDir, outFile) {
-  const FADE = 0.4
-  const durs = slides.map(readSeconds)
-  durs[durs.length - 1] += 1.5 // hold the last slide
-  const inputs = durs.flatMap((d, i) => [
-    '-loop', '1', '-t', String(i < durs.length - 1 ? d + FADE : d), '-i', join(slideDir, `slide-${i + 1}.jpg`),
-  ])
-  const prep = durs
-    .map((_, i) => `[${i}]scale=1080:1350,pad=1080:1920:0:285:color=0x0b0b0b,setsar=1,format=yuv420p,fps=30[v${i}]`)
-    .join(';')
+// Returns a clip per slide, or null (black reel) if any slide can't get one.
+async function backgroundClips(queries, dir) {
+  if (!process.env.PEXELS_API_KEY) return null
+  const used = new Set()
+  const clips = []
+  try {
+    for (const [i, q] of queries.entries()) {
+      const clip = await pexelsClip(q, used, dir, i) || await pexelsClip(BG_FALLBACK, used, dir, i)
+      if (!clip) return null
+      clips.push(clip)
+    }
+  } catch (err) {
+    console.log(`  ⚠ Pexels clips failed (${err.message}); using black slides`)
+    return null
+  }
+  return clips
+}
+
+// ---- rendering -----------------------------------------------------------------
+// Brisk pacing: the hook is short so the first cut lands fast, and no slide
+// holds long enough to read as a static carousel. The last slide holds longer
+// for the CTA.
+const FPS = 30
+const FADE = 0.3
+
+function readSeconds(s, i, n) {
+  const words = `${s.big} ${s.small}`.split(/\s+/).length
+  const secs = Math.min(4.5, Math.max(2.5, 1.6 + words * 0.1))
+  if (i === 0) return Math.min(secs, 3)
+  if (i === n - 1) return secs + 1.5
+  return secs
+}
+
+// Each slide's animated frames (from render_slides.py --reel) become a clip,
+// joined with short slide-left transitions. Non-final slides are rendered
+// FADE seconds longer to cover the overlap. With background clips, the
+// transparent frames are first laid over each clip (looped if it's short).
+function buildSlideReel(durs, slideDir, outFile, bgs) {
+  const frames = i => join(slideDir, 'frames', `slide-${i + 1}`, bgs ? '%04d.png' : '%04d.jpg')
+  if (bgs) {
+    durs.forEach((_, i) => execFileSync(FFMPEG, [
+      '-loglevel', 'error', '-y', '-stream_loop', '-1', '-ss', '0.5', '-i', bgs[i].path,
+      '-framerate', String(FPS), '-i', frames(i),
+      '-filter_complex', `[0:v]fps=${FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[bg];[bg][1:v]overlay=0:0:shortest=1,format=yuv420p`,
+      '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', join(slideDir, `seg-${i + 1}.mp4`),
+    ], { stdio: 'inherit' }))
+  }
+  const inputs = durs.flatMap((_, i) => bgs
+    ? ['-i', join(slideDir, `seg-${i + 1}.mp4`)]
+    : ['-framerate', String(FPS), '-i', frames(i)])
+  const prep = durs.map((_, i) => `[${i}]setsar=1,format=yuv420p[v${i}]`).join(';')
   let chain = ''
   let last = 'v0'
   let offset = 0
@@ -189,7 +254,7 @@ function buildSlideReel(slides, slideDir, outFile) {
   execFileSync(FFMPEG, [
     '-loglevel', 'error', '-y', ...inputs,
     '-filter_complex', prep + chain, '-map', '[outv]',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-movflags', '+faststart', outFile,
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outFile,
   ], { stdio: 'inherit' })
   return durs.reduce((a, b) => a + b, 0)
 }
@@ -211,6 +276,9 @@ ${c.youtube_description}
 TIKTOK
 ${c.tiktok_caption}
 
+VOICEOVER SCRIPT (read aloud over the reel)
+${c.voiceover_script}
+
 ARTICLE
 ${post.url}
 `
@@ -223,7 +291,7 @@ function block(label, text) {
 </div>`
 }
 
-async function email(post, c, files, flags, notes) {
+async function email(post, c, files, flags, notes, bgs) {
   if (!process.env.RESEND_API_KEY || !process.env.REVIEW_EMAIL) {
     console.log('  RESEND_API_KEY / REVIEW_EMAIL missing; skipping email.')
     return
@@ -240,13 +308,15 @@ async function email(post, c, files, flags, notes) {
 ${warn}${noteHtml}
 <ol style="font-size:14px;line-height:1.6;padding-left:20px;margin:0 0 22px;">
   <li>Open the attached <strong>${post.slug}_reel.mp4</strong> on your phone and save it.</li>
-  <li>Instagram → new Reel → add a trending sound → paste the caption below → post.</li>
+  <li>Instagram → new Reel → add a track from Instagram's music library → paste the caption below → post.</li>
   <li>Same file works for YouTube Shorts and TikTok (titles and captions below).</li>
 </ol>
 ${block('INSTAGRAM CAPTION', `${c.instagram_caption}\n\n${c.hashtags.join(' ')}`)}
 ${block('YOUTUBE SHORTS TITLE', c.youtube_title)}
 ${block('YOUTUBE SHORTS DESCRIPTION', c.youtube_description)}
 ${block('TIKTOK CAPTION', c.tiktok_caption)}
+${bgs ? block('BACKGROUND CLIPS (Pexels, free to use, no credit needed)', bgs.map((b, i) => `Slide ${i + 1}: ${b.url} (by ${b.by}, search "${b.query}")`).join('\n')) : ''}
+${block('OPTIONAL VOICEOVER (about 20 seconds, if you want to record one)', c.voiceover_script)}
 <p style="font-size:12px;color:#9ca3af;">${post.pillar === 'train' ? 'The 5 slides are attached too, if you ever want to post them as a swipe carousel.' : ''} Captions are also in captions.txt.</p>
 </div>`
 
@@ -273,6 +343,7 @@ async function run(slug) {
   const files = []
   const notes = []
   let flagTexts = []
+  let bgs = null
   let c
 
   if (post.pillar === 'train') {
@@ -289,11 +360,26 @@ async function run(slug) {
         ...(i === 4 ? { cta: 'Full breakdown + sources → link in bio', disclaimer } : {}),
       })),
     }
-    const cfgPath = join(mkdtempSync(join(tmpdir(), 'social-')), 'slides.json')
+    const work = mkdtempSync(join(tmpdir(), 'social-'))
+    const cfgPath = join(work, 'slides.json')
     writeFileSync(cfgPath, JSON.stringify(cfg, null, 2))
-    execFileSync('python3', [join(__dirname, 'render_slides.py'), cfgPath, out], { stdio: 'inherit' })
-    const secs = buildSlideReel(cfg.slides, out, reel)
-    console.log(`  ✓ Reel ${secs.toFixed(1)}s → ${reel}`)
+    // 4:5 stills for an optional carousel
+    execFileSync(PYTHON, [join(__dirname, 'render_slides.py'), cfgPath, out], { stdio: 'inherit' })
+
+    // 9:16 animated frames for the reel
+    const durs = cfg.slides.map((s, i) => readSeconds(s, i, cfg.slides.length))
+    const reelCfg = {
+      ...cfg, fps: FPS,
+      slides: cfg.slides.map((s, i) => ({ ...s, secs: i < durs.length - 1 ? durs[i] + FADE : durs[i] })),
+    }
+    const reelCfgPath = join(work, 'reel.json')
+    writeFileSync(reelCfgPath, JSON.stringify(reelCfg, null, 2))
+    bgs = await backgroundClips(slides.map(s => s.bg_query), work)
+    if (!bgs) notes.push('No background video clips this time, so the reel uses black slides.')
+    else bgs.forEach((b, i) => console.log(`  · slide ${i + 1} clip: "${b.query}" → ${b.url}`))
+    execFileSync(PYTHON, [join(__dirname, 'render_slides.py'), reelCfgPath, work, '--reel', ...(bgs ? ['--overlay'] : [])], { stdio: 'inherit' })
+    const secs = buildSlideReel(durs, work, reel, bgs)
+    console.log(`  ✓ Reel ${secs.toFixed(1)}s${bgs ? ' (video backgrounds)' : ''} → ${reel}`)
 
     c.instagram_caption = `${c.instagram_caption.trim()}\n\n${disclaimer}`
     c.youtube_description = `${c.youtube_description.trim()}\n\n${disclaimer}`
@@ -311,16 +397,18 @@ async function run(slug) {
   }
 
   const flags = unmatchedNumbers(
-    [...flagTexts, c.instagram_caption, c.youtube_title, c.youtube_description, c.tiktok_caption],
+    [...flagTexts, c.instagram_caption, c.youtube_title, c.youtube_description, c.tiktok_caption, c.voiceover_script],
     `${post.md} ${SITE} ${HEALTH_DISCLAIMER} ${ROOTS_DISCLAIMER} 1 2 3 4 5`
   )
   if (flags.length) console.log(`  ⚠ Numbers not in article: ${flags.join(', ')}`)
+  const voWords = c.voiceover_script.trim().split(/\s+/).length
+  if (voWords > 60) notes.push(`The voiceover script is ${voWords} words, longer than the reel (aim for about 50). Trim it as you read.`)
 
   const txt = join(out, 'captions.txt')
   writeFileSync(txt, captionText(post, c))
   files.push(txt)
 
-  if (sendEmail) await email(post, c, files, flags, notes)
+  if (sendEmail) await email(post, c, files, flags, notes, bgs)
 }
 
 let failed = 0
