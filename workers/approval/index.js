@@ -18,8 +18,13 @@ export default {
     const draft = await env.DRAFTS.get(token, 'json')
     if (!draft) return page('<h1>Not Found</h1><p>This link has already been used or expired.</p>', 404)
 
-    if (action === 'approve') return handleApprove(draft, token, env)
-    if (action === 'skip') return handleSkip(draft, token, env)
+    // Approve and skip only act on POST. Email security scanners open every
+    // link in a message (GET), and one would otherwise publish or discard the
+    // draft before you see it. A GET shows a confirm button instead.
+    if (action === 'approve' || action === 'skip') {
+      if (request.method !== 'POST') return serveConfirm(action, draft)
+      return action === 'approve' ? handleApprove(draft, token, env) : handleSkip(draft, token, env)
+    }
     if (action === 'edit') {
       if (request.method === 'POST') return handleEditPost(request, draft, token, env)
       return serveEditForm(draft, token)
@@ -33,8 +38,27 @@ export default {
 // (.github/workflows/reel.yml) scans src/content/fuel/*.md for posts dated the
 // previous day and generates+emails a reel for each — so an approval here today
 // gets its reel tomorrow. See scripts/reel/README.md.
+// Text from drafts (and GitHub errors) is HTML-escaped before it goes into a page.
+const esc = (v) =>
+  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
+const PILLARS = new Set(['fuel', 'train', 'signals'])
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+function serveConfirm(action, draft) {
+  const verb = action === 'approve' ? 'Approve & Publish' : 'Skip this draft'
+  const color = action === 'approve' ? '#16a34a' : '#6b7280'
+  return page(`<h1>${verb}?</h1><p><strong>${esc(draft.post.title)}</strong></p>
+  <form method="POST"><button type="submit" style="background:${color};color:white;border:none;padding:12px 28px;font-size:16px;border-radius:6px;cursor:pointer">${verb}</button></form>`)
+}
+
 async function handleApprove(draft, token, env) {
   const { pillar, post, imagePath } = draft
+  // The slug becomes a file path in the repo (and a revision can rewrite it),
+  // so only plain lowercase-and-hyphens slugs in a known pillar are published.
+  if (!PILLARS.has(pillar) || !SLUG_RE.test(String(post.slug || ''))) {
+    return page(`<h1>Publish Blocked</h1><p>Unexpected pillar or slug: ${esc(pillar)} / ${esc(post.slug)}</p>`, 400)
+  }
   const markdown = buildMarkdown(pillar, post, imagePath)
   const path = `src/content/${pillar}/${post.slug}.md`
 
@@ -57,15 +81,15 @@ async function handleApprove(draft, token, env) {
   if (!res.ok) {
     const err = await res.text()
     console.error(`GitHub commit failed: ${err}`)
-    return page(`<h1>Publish Failed</h1><p>${err}</p>`, 500)
+    return page(`<h1>Publish Failed</h1><p>${esc(err)}</p>`, 500)
   }
 
   await env.DRAFTS.delete(token)
-  const label = pillar === 'train' ? 'Health post' : 'Recipe'
+  const label = pillar === 'fuel' ? 'Recipe' : 'Health post'
 
   return page(`
     <h1 style="color:#16a34a">✅ Published!</h1>
-    <p><strong>${post.title}</strong></p>
+    <p><strong>${esc(post.title)}</strong></p>
     <p>${label} committed to GitHub. Cloudflare Pages will deploy in ~1 minute.</p>
     <p><a href="https://selfhealthliving.com/${pillar}/${post.slug}">View live post →</a></p>
   `)
@@ -73,7 +97,7 @@ async function handleApprove(draft, token, env) {
 
 async function handleSkip(draft, token, env) {
   await env.DRAFTS.delete(token)
-  return page(`<h1>Skipped</h1><p>"${draft.post.title}" has been discarded.</p>`)
+  return page(`<h1>Skipped</h1><p>"${esc(draft.post.title)}" has been discarded.</p>`)
 }
 
 function serveEditForm(draft, token) {
@@ -86,7 +110,7 @@ function serveEditForm(draft, token) {
   button{background:#0080B0;color:white;border:none;padding:12px 28px;font-size:16px;border-radius:6px;cursor:pointer;margin-top:12px}
 </style></head><body>
   <h1>Request Changes</h1>
-  <p class="sub">Post: <strong>${draft.post.title}</strong></p>
+  <p class="sub">Post: <strong>${esc(draft.post.title)}</strong></p>
   <form method="POST">
     <textarea name="notes" placeholder="e.g. Make the intro more personal, add more detail on Zone 2 training, shorten the conclusion" required></textarea>
     <br><button type="submit">Send for Revision →</button>
@@ -159,7 +183,7 @@ async function handleEditPost(request, draft, token, env) {
 
   await sendRevisionEmail(pillar, updatedDraft.post, imagePath, token, revisionNumber, env)
 
-  return page(`<h1 style="color:#16a34a">✅ Revision Sent</h1><p>Check <strong>${env.REVIEW_EMAIL}</strong> for the updated draft.</p>`)
+  return page(`<h1 style="color:#16a34a">✅ Revision Sent</h1><p>Check your review inbox for the updated draft.</p>`)
 }
 
 async function sendRevisionEmail(pillar, post, imagePath, token, revisionNumber, env) {

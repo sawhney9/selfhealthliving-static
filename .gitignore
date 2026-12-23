@@ -35,3 +35,8 @@ shl-src.zip
 # social reel output
 social-out/
 __pycache__/
+
+# WordPress export: holds commenter emails and IPs, never commit
+*.WordPress.*.xml
+__pycache__/
+bluehost-dns-records.txt
