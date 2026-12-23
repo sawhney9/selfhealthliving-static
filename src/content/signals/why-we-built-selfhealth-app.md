@@ -4,6 +4,7 @@ description: "Sleep scores, HRV, and lab panels live in different apps. Why we b
 date: "2026-05-25"
 featured_image: "/images/uploads/health-app-lifestyle.jpg"
 pillar: "signals"
+category: "ai"
 slug: "why-we-built-selfhealth-app"
 ---
 

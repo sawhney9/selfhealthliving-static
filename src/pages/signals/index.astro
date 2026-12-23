@@ -8,13 +8,10 @@ const sortedPosts = posts.sort((a, b) => {
   return new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime();
 });
 
-const getCategoriesForPost = (post) => {
-  const slug = post.frontmatter.slug;
-  if (slug === 'why-we-built-selfhealth-app') return ['ai'];
-  if (slug.includes('ai')) return ['ai'];
-  if (slug.includes('blood-sugar') || slug.includes('cgm')) return ['biomarkers'];
-  return ['biomarkers'];
-};
+// Set `category: "ai"` in a post's frontmatter to file it under AI & Health.
+// Anything else (or no category) goes under Biomarkers & Devices.
+const getCategoriesForPost = (post) =>
+  post.frontmatter.category === 'ai' ? ['ai'] : ['biomarkers'];
 ---
 
 <Layout

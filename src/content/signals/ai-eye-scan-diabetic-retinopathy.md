@@ -3,6 +3,7 @@ title: "The AI Eye Scan That Checks for Diabetes Damage in Minutes, No Eye Docto
 date: "2026-12-23"
 featured_image: "/images/uploads/ai-eye-scan-diabetic-retinopathy.jpg"
 pillar: "signals"
+category: "ai"
 slug: "ai-eye-scan-diabetic-retinopathy"
 description: "The first fully autonomous AI ever cleared by the FDA reads retinal photos for diabetic eye disease. Here is what the trials actually showed, and why it matters more if you have South Asian roots."
 ---

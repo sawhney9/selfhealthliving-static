@@ -3,6 +3,7 @@ title: "AI Just Passed Its Biggest Test in Breast Cancer Screening. What It Mean
 date: "2026-12-23"
 featured_image: "/images/uploads/ai-mammogram-breast-cancer-screening-trial.jpg"
 pillar: "signals"
+category: "ai"
 slug: "ai-mammogram-breast-cancer-screening-trial"
 description: "A randomized trial of more than 100,000 women found AI-supported mammogram reading caught more cancers without more false alarms. Here is what the data show, and what they don't yet."
 ---

@@ -3,6 +3,7 @@ title: "How to Actually Use AI to Track Your Health Data (And Where It Gets It W
 date: "2026-08-08"
 featured_image: "/images/uploads/ai-track-your-health-data.jpg"
 pillar: "signals"
+category: "ai"
 slug: "how-to-use-ai-to-track-your-health-data"
 ---
 
