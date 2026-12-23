@@ -30,6 +30,10 @@ export async function onRequestPost({ request, env }) {
 
   const body = {
     email,
+    // Signups must click a confirmation email before they join the list. Bots
+    // were entering strangers' addresses into this form (from 2026-12-15); the
+    // people they enter never confirm, so they never get the newsletter.
+    double_opt_override: 'on',
     send_welcome_email: true,
     utm_source: 'selfhealthliving.com',
     utm_medium: String(data.source || 'website').slice(0, 40),
