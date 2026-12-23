@@ -23,6 +23,32 @@ export async function onRequestPost({ request, env }) {
   if (!EMAIL_RE.test(email) || email.length > 254) {
     return json({ ok: false, error: 'Please enter a valid email address.' }, 400);
   }
+  // Cloudflare Turnstile bot check. Enforced once the TURNSTILE_SECRET_KEY
+  // Pages secret is set; bots posting straight to this endpoint have no token.
+  const secret = String(env.TURNSTILE_SECRET_KEY || '').trim();
+  if (secret) {
+    const token = String(data.turnstile_token || '');
+    const form = new FormData();
+    form.append('secret', secret);
+    form.append('response', token);
+    const ip = request.headers.get('CF-Connecting-IP');
+    if (ip) form.append('remoteip', ip);
+    let verified = false;
+    if (token && token.length <= 2048) {
+      try {
+        const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+        const outcome = await check.json();
+        verified = outcome.success === true && outcome.hostname === new URL(request.url).hostname;
+        if (!verified) console.warn('turnstile rejected', JSON.stringify(outcome['error-codes'] || []), outcome.hostname);
+      } catch (err) {
+        console.error('turnstile siteverify failed', err);
+      }
+    }
+    if (!verified) {
+      return json({ ok: false, error: "We couldn't confirm you're not a bot. Please refresh the page and try again." }, 403);
+    }
+  }
+
   const apiKey = String(env.BEEHIIV_API_KEY || '').trim();
   if (!apiKey) {
     return json({ ok: false, error: 'Signup is unavailable right now. Please try again later.' }, 503);

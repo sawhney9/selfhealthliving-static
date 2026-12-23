@@ -4,6 +4,72 @@
 // down, the error offers beehiiv's own signup page instead.
 const FALLBACK_URL = 'https://selfhealth-living.beehiiv.com/subscribe';
 
+// Cloudflare Turnstile (bot check). The site key is public. The script loads
+// only once a visitor starts filling a form, and the check is invisible unless
+// Cloudflare finds the visitor suspicious. /api/subscribe verifies the token.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAG-1l1s4a2wUy_jc';
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+let turnstileReady;
+
+function loadTurnstile() {
+  turnstileReady ??= new Promise((resolve, reject) => {
+    if (window.turnstile) return resolve(window.turnstile);
+    const s = document.createElement('script');
+    s.src = TURNSTILE_SRC;
+    s.async = true;
+    s.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('turnstile')));
+    s.onerror = () => {
+      turnstileReady = undefined;
+      reject(new Error('turnstile'));
+    };
+    document.head.append(s);
+  });
+  return turnstileReady;
+}
+
+// Renders one widget per form: get() returns a token, reset() clears a used one.
+function botCheck(form) {
+  let widgetId;
+  let pending = null;
+  const box = document.createElement('div');
+  box.className = 'mt-1';
+  form.append(box);
+
+  const ensure = async () => {
+    const ts = await loadTurnstile();
+    if (widgetId === undefined) {
+      widgetId = ts.render(box, {
+        sitekey: TURNSTILE_SITE_KEY,
+        appearance: 'interaction-only',
+        execution: 'execute',
+        callback: (token) => pending?.resolve(token),
+        'error-callback': () => pending?.reject(new Error('check')),
+        'expired-callback': () => ts.reset(widgetId),
+      });
+    }
+    return ts;
+  };
+
+  form.addEventListener('focusin', () => ensure().catch(() => {}), { once: true });
+
+  const reset = () => {
+    if (widgetId !== undefined) window.turnstile?.reset(widgetId);
+  };
+
+  const get = async () => {
+    const ts = await ensure();
+    const existing = ts.getResponse(widgetId);
+    if (existing) return existing;
+    return new Promise((resolve, reject) => {
+      pending = { resolve, reject };
+      ts.execute(widgetId);
+      setTimeout(() => reject(new Error('check')), 30000);
+    });
+  };
+
+  return { get, reset };
+}
+
 export function initNewsletterForms() {
   document.querySelectorAll('form[data-newsletter]').forEach((form) => {
     if (form.dataset.bound) return;
@@ -12,6 +78,7 @@ export function initNewsletterForms() {
     const success = parent?.querySelector('[data-newsletter-success]');
     const error = parent?.querySelector('[data-newsletter-error]');
     const button = form.querySelector('button[type="submit"]');
+    const check = botCheck(form);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -27,6 +94,12 @@ export function initNewsletterForms() {
       }
 
       try {
+        let token;
+        try {
+          token = await check.get();
+        } catch {
+          throw new Error("We couldn't confirm you're not a bot. Please try again.");
+        }
         const res = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -36,6 +109,7 @@ export function initNewsletterForms() {
             website: field('website'),
             source: form.dataset.source || 'website',
             page: location.pathname,
+            turnstile_token: token,
           }),
         });
         const result = await res.json().catch(() => ({}));
@@ -60,6 +134,8 @@ export function initNewsletterForms() {
           error.classList.remove('hidden');
         }
       } finally {
+        // A token works once, so get a fresh one for any retry.
+        check.reset();
         if (button) {
           button.disabled = false;
           button.textContent = button.dataset.label || 'Subscribe';
