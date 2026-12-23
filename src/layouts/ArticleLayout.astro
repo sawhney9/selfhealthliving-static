@@ -193,6 +193,16 @@ const tool = isPost ? relatedTool(frontmatter) : null;
       </div>
     )}
 
+    {recipe && (
+      <a href="/app/#food-logging" class="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 no-underline hover:border-amber-300 transition-colors">
+        <span>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-amber-700 mb-1">Made this?</span>
+          <span class="block font-display font-bold text-slate-900">Snap a photo and log it in the SelfHealth app, with protein and fiber counted for you.</span>
+        </span>
+        <span class="text-amber-700 font-bold" aria-hidden="true">&rarr;</span>
+      </a>
+    )}
+
     {isPost && <NewsletterSignup region={regionOf(frontmatter)} source={pillar} />}
 
     {tool && (
