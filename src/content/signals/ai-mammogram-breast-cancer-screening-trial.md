@@ -5,7 +5,7 @@ featured_image: "/images/uploads/ai-mammogram-breast-cancer-screening-trial.jpg"
 pillar: "signals"
 category: "ai"
 slug: "ai-mammogram-breast-cancer-screening-trial"
-description: "A randomized trial of more than 100,000 women found AI-supported mammogram reading caught more cancers without more false alarms. Here is what the data show, and what they don't yet."
+description: "A trial of 100,000+ women found AI-supported mammogram reading caught more cancers with no extra false alarms. What the data show, and what they don't."
 ---
 
 Plenty of AI tools look impressive on old, hand-picked images. Very few have been tested the way a new drug is tested: randomize real people, follow them for years, and count what happens. In breast cancer screening, one now has. A Swedish trial randomly assigned more than 100,000 women to have their mammograms read either the usual way or with AI support, then followed them for two years. The results are the strongest evidence yet that AI can make a routine screening test better.

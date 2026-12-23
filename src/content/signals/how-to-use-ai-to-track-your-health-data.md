@@ -40,6 +40,10 @@ This is the part most "AI for health" content skips, and it's the part that actu
 
 **It is not an emergency line.** Chest pain, sudden numbness, trouble breathing, a fever in an infant, that's a call to a doctor or 911, not a prompt. No AI response time competes with an actual emergency room.
 
+## Where Medical AI Has Real Evidence
+
+Chatbots are the AI most people use, but they are not the AI with the strongest evidence. Purpose-built medical AI has been tested in randomized trials. An [AI eye scan for diabetic eye disease](https://selfhealthliving.com/signals/ai-eye-scan-diabetic-retinopathy/) was the first fully autonomous AI the FDA cleared, and [AI-supported mammogram reading](https://selfhealthliving.com/signals/ai-mammogram-breast-cancer-screening-trial/) caught more breast cancers in a trial of over 100,000 women. Those tools do one narrow job and were checked against specialists. A general chatbot reading your labs has had no such test.
+
 ## A 3-Question Trust Check
 
 Before you act on anything an AI tells you about your health, ask:

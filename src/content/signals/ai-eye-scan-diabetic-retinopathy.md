@@ -5,7 +5,7 @@ featured_image: "/images/uploads/ai-eye-scan-diabetic-retinopathy.jpg"
 pillar: "signals"
 category: "ai"
 slug: "ai-eye-scan-diabetic-retinopathy"
-description: "The first fully autonomous AI ever cleared by the FDA reads retinal photos for diabetic eye disease. Here is what the trials actually showed, and why it matters more if you have South Asian roots."
+description: "The first autonomous AI the FDA cleared reads retinal photos for diabetic eye disease. What the trials showed, and why it matters more for South Asians."
 ---
 
 Most AI-in-health headlines are about things that might work someday. This one already does. In 2018 the FDA authorized an AI system that looks at photos of the back of your eye and decides, with no specialist reviewing the image, whether you have diabetic eye disease that needs an eye doctor. It was the first autonomous AI diagnostic the FDA had cleared in any field of medicine, and it has been tested in randomized trials, in India, and in national screening programs since.

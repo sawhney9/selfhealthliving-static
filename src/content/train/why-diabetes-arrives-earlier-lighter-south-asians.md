@@ -62,6 +62,7 @@ Frame these as conversations, not demands.
 - Is a one-time lipoprotein(a) test worth doing, given that it is inherited and runs higher on average in South Asians?
 - Since the usual risk calculators may underestimate my risk, does it make sense to factor in ancestry, or consider a coronary calcium scan, when weighing prevention?
 - Does my family history point to earlier or more aggressive screening?
+- If I already have diabetes, when is my next retinal eye exam due? Some clinics now offer a quick [AI eye scan for diabetic eye damage](https://selfhealthliving.com/signals/ai-eye-scan-diabetic-retinopathy/) during a regular visit.
 
 Your doctor may discuss treatment options if the results warrant it. The point of the questions is simply to make sure the screening clock starts at the right time for your body, rather than a time set for someone else's.
 

@@ -37,7 +37,7 @@ Bone density gets reported as a T-score, the number of standard deviations your 
 | -2.5 and below | Osteoporosis | High fracture risk, treatment usually discussed |
 | -2.5 or below plus a fracture | Severe osteoporosis | Highest risk category |
 
-Women lose bone fastest in the five to seven years around menopause, when estrogen, a brake on bone resorption, falls off a cliff. Men decline more gradually but are not exempt, and they tend to get diagnosed later and later because nobody scans them. If you are a woman past 65, or a man past 70, or anyone with a prior fragility fracture, a DEXA scan is the measurement that tells you where you actually stand.
+Women lose bone fastest in the five to seven years around menopause, when estrogen, a brake on bone resorption, falls off a cliff. Men decline more gradually but are not exempt, and they tend to get diagnosed later and later because nobody scans them. If you are a woman past 65, or a man past 70, or anyone with a prior fragility fracture, a DEXA scan is the measurement that tells you where you actually stand. For women, breast screening from 40 is the other scan worth keeping on schedule; here is what the newest trial found about [AI-supported mammograms](https://selfhealthliving.com/signals/ai-mammogram-breast-cancer-screening-trial/).
 
 ## What to do on Monday
 
